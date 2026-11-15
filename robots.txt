@@ -1,0 +1,3 @@
+# robots.txt — the site is a personal portfolio, indexing is welcome.
+User-agent: *
+Allow: /
