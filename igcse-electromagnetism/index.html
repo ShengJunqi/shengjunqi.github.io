@@ -1,0 +1,1861 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>电与磁 · IGCSE 交互实验课</title>
+<style>
+:root{color-scheme:light;--ink:#152f44;--teal:#0c6d63;--mid:#4d6267;--line:#d6dfd7;--paper:#fffefa;--tint:#edf4ee;--copper:#a54f32;font-family:"DM Sans","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;color:var(--ink);background:#f4f4ed;font-synthesis:none}
+*{box-sizing:border-box}body{margin:0;min-width:280px}button,a,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,a:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #a77128;outline-offset:3px}button:disabled{cursor:default;opacity:.52}a{color:var(--teal);text-underline-offset:.18em}button{touch-action:manipulation}
+.mast{background:#163d3a;color:#fffefa;border-bottom:3px solid #93b4a0}.mast-inner{max-width:1460px;min-height:66px;padding:9px clamp(16px,3.2vw,52px);margin:auto;display:flex;align-items:center;gap:16px;justify-content:space-between}.brand{display:flex;align-items:center;gap:12px;letter-spacing:.07em;font-size:18px;font-weight:750}.brand svg{width:41px;height:34px;flex-shrink:0}.course{font-size:12px;color:#d2e3d8;font-weight:500;letter-spacing:.075em;border-left:1px solid #76948c;padding-left:15px}.top-tools{display:flex;align-items:center;gap:8px}.mast-btn{border:1px solid #68877c;background:transparent;color:#fffefa;border-radius:7px;padding:7px 11px;font-size:13px;font-weight:600}.mast-btn:hover{background:#29514a}.navmobile{display:none}
+.frame{max-width:1460px;margin:0 auto;display:grid;grid-template-columns:236px minmax(0,1fr);gap:clamp(24px,3.2vw,56px);align-items:start;padding:28px clamp(16px,3.2vw,52px) 44px}
+.sidenav{position:sticky;top:15px;max-height:calc(100vh - 28px);overflow:auto;scrollbar-width:thin;padding:11px 13px 10px 0}.side-intro{font-size:12px;letter-spacing:.075em;color:var(--mid);margin-bottom:15px}.side-intro b{display:block;font-size:22px;letter-spacing:.04em;color:var(--ink);margin-bottom:5px}.navgroup{margin:16px 0 0}.navgroup h2{font-size:14px;margin:0 0 6px;color:#314e49;font-weight:750;display:flex;align-items:center;gap:8px}.gmark{width:16px;height:2px;display:inline-block;background:#8aa699}.navitem{display:flex;align-items:center;text-align:left;gap:9px;width:100%;border:1px solid transparent;border-radius:7px;padding:7px 9px;background:transparent;font-size:13px;color:#405951;line-height:1.4;margin:1px 0}.navitem:hover{background:#e9eee6}.navitem[aria-current=step]{background:#dcebe0;color:#124e43;border-color:#bfd5c4;font-weight:700}.navitem i{font:500 11px "Consolas",monospace;width:18px;color:#60776e}.navitem .done{margin-left:auto;font-size:11px;color:#176b58}.progressbox{margin-top:21px;border-top:1px solid #cfd8ce;padding-top:13px;color:#465f57;font-size:12px}.metertrack{height:4px;background:#d6ddd1;border-radius:5px;overflow:hidden;margin:8px 0}.metertrack i{display:block;height:100%;background:#448b76}
+main{min-width:0}.core{background:var(--paper);border:1px solid #d5ded3;border-radius:17px;padding:clamp(17px,2.6vw,38px);box-shadow:0 12px 35px -28px #314b41}.unitmeta{display:flex;justify-content:space-between;align-items:center;color:var(--teal);font-size:13px;line-height:1.6;font-weight:700;letter-spacing:.035em}.unitmeta span:last-child{white-space:nowrap;color:#64736d;font-size:12px;font-weight:500}.unithead{border-bottom:1px solid #dfe5dc;padding-bottom:18px;margin-bottom:17px}.unithead h1{font-family:"Bricolage Grotesque","Microsoft YaHei","PingFang SC",sans-serif;font-size:clamp(24px,2.65vw,40px);line-height:1.32;letter-spacing:-.035em;margin:7px 0 11px;color:#142f3d;font-weight:780}.lead{font-size:clamp(14px,1.17vw,17px);line-height:1.75;margin:0;max-width:60em;color:#3e555a}.tryline{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px;font-size:14px;line-height:1.65;color:#354d48}.tryline b{background:#edf1e5;flex:none;border:1px solid #d5dfc9;border-radius:5px;padding:0 6px;font-size:12px;color:#3e5a42;line-height:21px;margin-top:1px}
+#lab{min-width:0}details.explain{margin-top:19px;border-top:1px solid #dee5dc;border-bottom:1px solid #dee5dc}details.explain summary{padding:14px 0;color:#174f48;font-size:14px;font-weight:700;cursor:pointer}details.explain p{margin:0 0 12px;font-size:14px;line-height:1.8;color:#344f53}details.explain b{color:var(--teal)}.quizbox{margin-top:18px;background:#fffdfa;border:1px solid #d9ded3;border-radius:16px;padding:clamp(17px,2.4vw,33px)}.quizbox.solo{margin-top:0;border:0;padding:0;box-shadow:none}.qtop{display:flex;justify-content:space-between;align-items:center;gap:12px}.qtop h2,.review h2{font-size:17px;margin:0}.qcount{font:600 12px Consolas,monospace;color:#6a736a}.qtext{color:#243c47;font-size:16px;line-height:1.75;font-weight:650;margin:10px 0 13px}.anslist{display:grid;gap:8px}.ans{display:flex;align-items:baseline;gap:10px;line-height:1.55;border:1px solid #cbd5cc;border-radius:9px;text-align:left;background:#fffefa;padding:10px 12px;font-size:14px}.ans:hover{border-color:#6c9585;background:#f4f7ef}.ans[data-result=yes]{background:#e5f0e7;border-color:#6c9d82}.ans[data-result=no]{background:#fbefe6;border-color:#ba8566}.ans b{font-family:Consolas,monospace;font-weight:700;color:#60756b;min-width:16px}.opinion{padding:11px 13px;margin-top:11px;font-size:14px;line-height:1.7;border-left:3px solid var(--teal);background:#edf4ef;color:#294e48}.opinion.retry{border-left-color:#a65e37;background:#fcf2e9;color:#674329}.qtools{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap;margin-top:13px}.plain,.action,.prevnext{border:1px solid #b4c6ba;background:#fffefa;color:#23473f;border-radius:8px;padding:7px 12px;font-size:13px;font-weight:650}.plain:hover,.prevnext:hover{background:#ebf2eb}.action{background:var(--teal);color:white;border-color:var(--teal)}.action:hover{background:#105b52}.qwork{padding:12px 1px 0;margin:0;color:#405a56;font-size:14px;line-height:1.8}.qnav{display:flex;gap:6px}.lessonfoot{margin:18px 0;display:flex;justify-content:space-between;gap:12px}.prevnext{padding:10px 14px;font-size:14px}.nextunit{background:#153f3c;color:white;border-color:#153f3c}.nextunit:hover{background:#29544e}.qpic{display:block;width:100%;max-width:545px;margin:0 0 15px;border:1px solid #e0e3da;background:#fbfcf6;border-radius:9px}.review{border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-top:15px;background:#eef5ef}.review p{line-height:1.8;margin:8px 0}.review table{border-collapse:collapse;width:100%;font-size:13px}.review td,.review th{padding:9px 6px;border-top:1px solid #d0dfd4;text-align:left}.review h3{font-size:14px;margin:16px 0 3px}.review .plain{white-space:normal}
+dialog{color:var(--ink);background:var(--paper);border:1px solid #c6d1c5;border-radius:17px;width:min(720px,92vw);max-height:88vh;padding:0;box-shadow:0 22px 80px #132f3350}dialog::backdrop{background:#12312e85}.dlghead{position:sticky;top:0;background:var(--paper);border-bottom:1px solid #d4ddd3;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 22px}.dlghead h2{font-size:20px;margin:0}.dlgcontent{padding:2px 22px 20px;line-height:1.75;font-size:14px}.dlgcontent p{margin:9px 0}.sourceitem{border-bottom:1px solid var(--line);padding:11px 0}.sourceitem:last-child{border:0}.sourceitem a{display:inline-block;font-weight:700}.sourceitem p{margin:2px 0;color:var(--mid);font-size:13px}.lookitem{border-bottom:1px solid var(--line);padding:7px 0}.lookitem h3{margin:5px 0 0;color:#234f47;font-size:15px}.lookitem p{margin:3px 0 6px}.dialog-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}.examwrite{margin:8px 0}.examwrite summary{font-size:13px;color:var(--teal);cursor:pointer;font-weight:700}.examwrite textarea{display:block;resize:vertical;min-height:77px;width:100%;border-radius:6px;border:1px solid #bacbbd;padding:8px;color:var(--ink);background:#fffefa;margin:8px 0}.noscript{font-size:18px;padding:30px}
+@media(min-width:1550px){.frame{grid-template-columns:250px minmax(0,1fr)}}
+@media(max-width:960px){.frame{grid-template-columns:190px minmax(0,1fr);gap:16px;padding-inline:16px}.sidenav{padding-right:3px}.course{display:none}.core{padding:18px}}
+@media(max-width:730px){.mast-inner{min-height:54px;gap:6px;padding:7px 12px}.brand{font-size:15px;gap:7px;letter-spacing:0}.brand svg{width:29px}.navmobile{display:inline-flex}.top-tools{gap:4px}.mast-btn{padding:6px 7px;font-size:12px}.frame{display:block;padding:12px 10px 26px}.sidenav{display:none;position:static;max-height:none;overflow:visible;padding:15px;margin-bottom:12px;border:1px solid var(--line);border-radius:12px;background:#fdfef7}.sidenav.open{display:block}.side-intro{margin-bottom:6px}.navgroup{margin-top:9px}.core,.quizbox{border-radius:12px;padding:15px}.unithead{margin-bottom:12px;padding-bottom:12px}.unitmeta{font-size:11px}.unitmeta span:last-child{font-size:11px}.tryline{font-size:13px;gap:6px}.qtext{font-size:15px}.qtools{align-items:flex-start}.prevnext{font-size:12px;padding:9px}.qtop h2{font-size:16px}.dlghead{padding:12px}.dlgcontent{padding:4px 13px 14px}.review{padding:12px}.unithead h1{letter-spacing:-.025em}.lessonfoot{gap:5px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+#title:focus{outline:none}.compare-button{margin-top:10px}.ringcards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.ringcards>div{background:#f7f8f0;border:1px solid #d0dbcd;border-radius:11px;padding:10px;text-align:center}.ringcards h3{font-size:14px;margin:3px 0}.ringcards svg{display:block;margin:0 auto;width:100%;max-width:290px}.ringcards p,.ringhint{font-size:13px;color:#3c5752}@media(max-width:500px){.ringcards{grid-template-columns:1fr}.ringcards svg{height:95px}}
+.mast{position:sticky;top:0;z-index:8}.sidenav{top:76px;max-height:calc(100dvh - 83px)}.mast-btn.wordtool{color:#163d3a;background:#e3f2d8;border-color:#cfdfc8;font-weight:760}.wordtool small{font-family:Georgia,serif;font-size:14px;line-height:1;margin-right:5px}.side-intro{margin-bottom:11px}.firstnote{font-size:13px;line-height:1.65;color:#415951;margin:0 0 13px;padding:8px 12px;background:#f0f5eb;border-radius:7px}.firstnote b{color:#194f44}.firstnote[hidden],#wordslab[hidden],#writing[hidden]{display:none}.vocabpage,.writepane{margin-top:17px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(15px,2vw,25px)}.vocabpage h2,.writepane h2{margin:0;font-size:18px}.vocabpage>p,.writepane>p{margin:7px 0;font-size:14px;line-height:1.7;color:#3b555a}.vocabpage table{width:100%;border-collapse:collapse;font-size:14px;margin:9px 0 12px}.vocabpage td,.vocabpage th{padding:8px 6px;text-align:left;border-bottom:1px solid #d8e1d7}.vocabpage th{font-size:12px;color:#63746b}.wordrow{border:0;padding:0;background:transparent;color:var(--teal);text-decoration:underline;text-underline-offset:3px;text-decoration-style:dotted;text-align:left}.writepane h3{font-size:15px;margin:13px 0 4px}.writeprompt{font-family:"DM Sans","Segoe UI",sans-serif;line-height:1.6;color:var(--ink);font-size:16px;font-weight:630}.writepane label.draftlabel{font-size:13px;font-weight:650;display:block;margin:11px 0 5px}.writepane textarea{display:block;width:100%;resize:vertical;min-height:72px;border:1px solid #aebfb6;border-radius:8px;padding:9px 12px;font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;background:#fffef9;color:#233c46}.writepane details{font-size:14px;line-height:1.65;margin:9px 0}.writepane details summary{cursor:pointer;color:#226051;font-weight:650}.writepane details p{margin:4px 0}.selfmarks{display:grid;gap:5px}.selfmarks label{display:flex;align-items:baseline;gap:7px;font-size:14px;line-height:1.5}.selfmarks input{accent-color:var(--teal)}.selfmarks small{color:#566a62}.draftstatus{color:#536b60;font-size:12px}.writingfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;flex-wrap:wrap}.writepane .model{margin-top:10px;border-left:3px solid #7fa690;padding:7px 10px;background:#f0f5ec}.compare-button{white-space:normal}.navitem{overflow-wrap:anywhere}.unithead h1{overflow-wrap:break-word}.unitmeta{gap:7px}.unitmeta span:first-child{min-width:0}.unitmeta span:last-child{flex:0 0 auto}
+@media(max-width:730px){.sidenav{max-height:none}.mast-inner{gap:5px}.brand svg{display:none}.course{display:none}.top-tools{gap:4px}.mast-btn{padding:5px 6px}.wordtool small{display:none}.writepane,.vocabpage{padding:14px}.vocabpage td,.vocabpage th{padding:7px 3px}.unithead h1{font-size:clamp(21px,5.4vw,28px)}}@media(max-width:340px){.brand{font-size:13px}.mast-inner{padding-inline:6px}.mast-btn{font-size:11px}}
+.qvocab{margin:0 0 12px;font-size:13px}.writepane>.wordrow{font-size:13px;margin:2px 0 4px}.film-link{display:inline-flex;align-items:center;gap:7px;min-height:32px;margin:9px 0 0;padding:3px 9px;border:1px solid #b3c9bb;border-radius:7px;color:#15594e;background:#edf5ec;text-decoration:none;font-size:13px;font-weight:700}.film-link small{color:#47675c;font-size:12px;font-weight:500}.film-link:focus-visible{outline:3px solid #b57e36}.film-link:hover{background:#dfeee0}</style>
+</head><body>
+<header class="mast"><div class="mast-inner"><div class="brand"><svg viewBox="0 0 52 36" aria-hidden="true" fill="none"><g stroke="#d4e4c7" stroke-width="2"><path d="M1 26h6l6-16c2-5 5-5 5 0v15c0 4 3 4 5-1l6-14c2-5 5-5 5 0v15c0 4 3 4 5-1l6-14h6"/></g><path d="M2 31h47" stroke="#8eafa1" stroke-dasharray="2 4"/></svg><span>电与磁实验室</span><span class="course">IGCSE PHYSICS · 电磁学</span></div><div class="top-tools"><button class="mast-btn navmobile" id="navtoggle" aria-expanded="false" aria-controls="side">目录</button><button class="mast-btn wordtool" id="dictOpen"><small aria-hidden="true">Aa</small>查词 / 词表</button><button class="mast-btn" id="lookup">速查</button><button class="mast-btn" id="source">参考课</button></div></div></header>
+<div class="frame"><aside class="sidenav" id="side" aria-label="课程目录"><div class="side-intro"><b>这堂实验课</b>8 个实验 · 可分次学习</div><div id="dictDock"></div><nav id="menu"></nav><div class="progressbox"><span id="progress"></span><div class="metertrack"><i id="progressbar"></i></div></div></aside>
+<main id="main"><section class="core"><div class="unithead"><div class="unitmeta"><span id="unitmeta"></span><span id="unitno"></span></div><h1 id="title" tabindex="-1"></h1><p class="lead" id="lead"></p><a class="film-link" href="film.html"><span aria-hidden="true">▶</span> 看讲解视频 <small>普通话 · 3 章</small></a></div><p class="firstnote" id="firstnote" hidden><b>先猜，再试。</b> 每个实验只改一个条件，看看哪支箭头跟着变。如果结果和你想的不一样，展开图下的「跟着想一遍」。遇到生词随时点右上角的「查词 / 词表」。</p><div id="tryline" class="tryline"></div><div id="lab"></div><details class="explain" id="teaching"><summary id="summ"></summary><p id="guide"></p><p id="demo"></p></details><div id="examslot"></div></section><section class="vocabpage" id="wordslab" hidden aria-label="基础术语对照"></section><div id="practiceslot"></div><section class="writepane" id="writing" hidden></section><div class="lessonfoot" id="lessonfoot"></div></main></div>
+<dialog id="referenceDialog"><div class="dlghead"><h2 id="dialogtitle"></h2><button class="plain" id="closeDialog">关闭</button></div><div class="dlgcontent" id="dialogbody"></div></dialog>
+<noscript><div class="noscript">请在开启 JavaScript 的浏览器中打开此动画课。</div></noscript>
+<script>
+(function () {
+  'use strict';
+  window.Labs = window.Labs || {};
+  let instance = 0;
+  const rad = Math.PI / 180;
+  const fmt = n => Number(n.toFixed(2));
+  const button = (action, label) => '<button type="button" data-act="' + action + '">' + label + '</button>';
+
+  window.Labs.motor = function (host, scene) {
+    const id = 'mot' + (++instance);
+    const isWire = scene === 'wire';
+    const split = scene === 'switch';
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let angle = 0, velocity = 0, field = 1, current = -1, power = true;
+    let running = false, frame = 0, prev = null, lastPaint = 0, displacement = 0, started = 0;
+    let disposed = false;
+    const css = `
+    .mot-lab{--mot-ink:#17354a;--mot-field:#0d766e;--mot-a:#ad4730;--mot-b:#385192;--mot-force:#713b84;color:var(--mot-ink);font-family:inherit;text-align:left;min-width:0}
+    .mot-lab *{box-sizing:border-box}.mot-lab svg{display:block;width:100%;height:auto;font-family:inherit;overflow:visible}
+    .mot-box{container-type:inline-size;background:linear-gradient(162deg,#fffdf8,#f6f7ef);border:1px solid #deded0;border-radius:16px;overflow:hidden}
+    .mot-viewport{display:block;margin:0 auto;width:100%;max-width:750px}.mot-viewport svg{max-height:362px}
+    .mot-pair{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.4fr);align-items:center;gap:8px;padding:9px 7px 0}
+    .mot-pair figure{margin:0;min-width:0}.mot-pair figure:first-child{border-right:1px solid #dce2d8;padding-right:6px}
+    .mot-pair figcaption{color:#4b6467;text-align:center;font-weight:700;font-size:12px}.mot-pair [data-perspective]{max-height:205px}
+    .mot-linknote{font-size:12px;line-height:1.5;color:#456063;padding:8px 10px 0;text-align:center;margin:0}
+    @container(max-width:570px){.mot-pair{grid-template-columns:1fr;gap:9px}.mot-pair figure:first-child{border:0;padding:0}.mot-pair [data-perspective]{max-height:158px}.mot-pair .mot-viewport svg{max-height:216px}.mot-linknote{text-align:left}}
+    .mot-head,.mot-bottom,.mot-buttons,.mot-presets,.mot-data{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+    .mot-head{justify-content:space-between;padding:11px 15px 0;font-size:12px;color:#4c5d65;font-weight:650}
+    .mot-meter{display:inline-flex;background:#e7eee9;color:#155c55;border-radius:20px;padding:3px 10px;font-variant-numeric:tabular-nums}
+    .mot-bottom{justify-content:center;gap:7px 15px;padding:0 9px 12px;font-size:12px;line-height:1.5;color:#475c68}
+    .mot-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:1px}
+    .mot-dot.mot-cf{background:var(--mot-field)}.mot-dot.mot-ci{background:#17354a}.mot-dot.mot-cp{background:var(--mot-force)}
+    .mot-lab .mot-controls{margin-top:12px}.mot-lab button{font:inherit;font-size:13px;font-weight:650;color:#17354a;cursor:pointer;line-height:1.38;background:#fffdfa;appearance:none;border:1px solid #b8c7c4;padding:7px 12px;border-radius:9px;transition:background .12s}
+    .mot-lab button:hover{background:#edf4ef}.mot-lab button:focus-visible,.mot-lab input:focus-visible{outline:3px solid #c68e38;outline-offset:2px}
+    .mot-lab button[data-main]{background:#146c63;border-color:#146c63;color:white}.mot-lab button[data-active="yes"]{background:#e5f0e9;border-color:#508477;color:#124d44}
+    .mot-presets{margin-top:7px}.mot-presets button{padding:4px 9px;font-size:12px}
+    .mot-slider{display:flex;align-items:center;gap:12px;max-width:650px;font-size:12px;font-weight:650}
+    .mot-slider input{flex:1;min-width:70px;accent-color:#16756a}.mot-slider output{width:4ch;text-align:right;font-variant-numeric:tabular-nums}
+    .mot-info{margin:12px 0 0;padding:10px 12px;background:#f2f6f3;border-left:3px solid #278475;border-radius:0 7px 7px 0;color:#223e4a;font-size:14px;line-height:1.65}
+    .mot-info strong{color:#143d3b}.mot-data{margin-top:8px;font-size:12px}.mot-data span{display:inline-flex;background:white;border:1px solid #d6ded8;border-radius:5px;padding:4px 8px}
+    .mot-grip{margin-top:10px;padding:9px 12px 4px;background:#fcfaf4;border:1px solid #e3e0d2;border-radius:12px}
+    .mot-grip h4{font:inherit;font-weight:800;font-size:13px;margin:0;color:#2c414d}.mot-grip svg{margin:auto;max-width:620px;max-height:158px}
+    .mot-grip p{font-size:12px;color:#455960;margin:0 0 5px;line-height:1.5}.mot-grip strong{color:#953c29}
+    @media(max-width:560px){.mot-head{padding:8px 8px 0;font-size:11px}.mot-bottom{font-size:11px;gap:3px 8px}.mot-lab button{padding:7px 9px;font-size:12px}.mot-info{font-size:13px}.mot-slider{gap:6px}.mot-grip{padding:8px 6px 2px}}
+    `;
+    const markerDefs = [['field','#0d766e'],['force','#713b84'],['i','#17354a']].map(([tag, color]) =>
+      '<marker id="' + id + tag + '" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="' + (tag==='force'?12:9) + '" markerHeight="' + (tag==='force'?12:9) + '" orient="auto"><path d="M0 0 L10 5 L0 10 L2.5 5 Z" fill="' + color + '"/></marker>').join('');
+    const controls = isWire
+      ? '<div class="mot-buttons">' + button('reverseI','反接电池') + button('reverseB','交换 N、S') + button('power','断开电路') + button('replay','再看 force 方向') + '</div>'
+      : '<div class="mot-slider"><label for="' + id + 'angle">拖动 coil</label><input id="' + id + 'angle" type="range" min="0" max="360" step="1" value="0" aria-label="coil 的角度"><output for="' + id + 'angle">0°</output></div><div class="mot-buttons">' + button('go',split?'播放慢动作':'从头放开 coil') + button('reset','回到起点') + '</div><div class="mot-presets">' +
+        (split ? [[0,'起点 0°'],[85,'换接前 85°'],[90,'间隙 90°'],[95,'换接后 95°'],[180,'半圈 180°']] : [[0,'起点 0°'],[90,'正下方 90°'],[140,'越过中线 140°']]).map(([val,label])=>button('set'+val,label)).join('') + '</div>';
+    const ringPanel = '<section class="mot-grip"><h4>沿同一根轴看换向器 <small>· split-ring commutator</small></h4><svg viewBox="0 0 528 143" role="img" aria-label="固定电刷、旋转半环与电池回路"><g stroke="#677e81" stroke-width="3" fill="none"><path d="M208 52 H91 V113 H245 M281 113 H437 V52 H320"/><path d="M245 113 H255 M273 113 H281"/></g><path d="M255 96 v34" stroke="#b74f32" stroke-width="4"/><path d="M273 104 v18" stroke="#233b4c" stroke-width="4"/><g fill="#263f4b" font-size="15" text-anchor="middle"><text x="231" y="104" fill="#ac432b">＋</text><text x="292" y="104">−</text><text x="263" y="142">直流电池</text><text x="153" y="31">固定正电刷</text><text x="374" y="31">固定负电刷</text></g><g fill="#63727b" stroke="#334b56" stroke-width="1.2"><rect x="190" y="42" width="34" height="20" rx="2"/><rect x="304" y="42" width="34" height="20" rx="2"/></g><g data-grip></g></svg><p data-contact></p></section>';
+    const endView='<div class="mot-viewport"><svg viewBox="0 0 540 286" role="img" aria-label="'+(isWire?'磁极之间的一根导线、磁场和受力方向':'旋转线圈两边、磁场和受力方向')+'"><defs>'+markerDefs+'</defs><g data-field></g><g data-rotor></g></svg></div>';
+    const twoViews='<div class="mot-pair"><figure><figcaption>① 斜看整个线圈</figcaption><svg viewBox="0 0 325 192" data-perspective role="img" aria-label="矩形线圈立体图，A 和 B 是沿转轴方向的两条平行长边，黑箭头为电流"></svg></figure><figure><figcaption>② 从近端沿轴看</figcaption>'+endView+'</figure></div><p class="mot-linknote">沿轴看时，A、B 两条长边各缩成一个圆；中间的连线是远端连接边的投影。</p>';
+    host.innerHTML = '<style>' + css + '</style><div class="mot-lab"><div class="mot-box"><div class="mot-head"><span>' +
+      (isWire?'实验台 · 沿导线看过去':'实验台 · 同一个 coil，两个视角') + '</span><span class="mot-meter"></span></div>'+(isWire?endView:twoViews)+'<div class="mot-bottom"><span><i class="mot-dot mot-cf"></i>magnetic field B</span><span><i class="mot-dot mot-ci"></i>current I：⊙ 朝你　⊗ 向里</span><span><i class="mot-dot mot-cp"></i>force F</span></div></div>' +
+      (split?ringPanel:'') + '<div class="mot-controls">'+controls+'</div><div class="mot-info" data-info></div><div class="mot-data" data-data></div></div>';
+    const q = s=>host.querySelector(s);
+    const meter=q('.mot-meter'), panel=q('[data-rotor]'), perspective=q('[data-perspective]'), info=q('[data-info]'), data=q('[data-data]'), slider=q('input'), out=q('output'), grip=q('[data-grip]'), contact=q('[data-contact]');
+    const main = q(isWire?'[data-act="replay"]':'[data-act="go"]');
+    main.setAttribute('data-main','');
+    const text=(x,y,content,size=16,color='#203b4a',attrs='')=>'<text x="'+fmt(x)+'" y="'+fmt(y)+'" text-anchor="middle" font-size="'+size+'" fill="'+color+'" '+attrs+'>'+content+'</text>';
+    const line=(x1,y1,x2,y2,attrs)=>'<line x1="'+fmt(x1)+'" y1="'+fmt(y1)+'" x2="'+fmt(x2)+'" y2="'+fmt(y2)+'" '+attrs+'/>';
+    const circle=(x,y,r,attrs)=>'<circle cx="'+fmt(x)+'" cy="'+fmt(y)+'" r="'+r+'" '+attrs+'/>';
+    const norm=a=>(a%360+360)%360;
+    const pos=(x,y,r,a)=>[fmt(x+r*Math.cos(a*rad)),fmt(y-r*Math.sin(a*rad))];
+    const mx=270, my=141, radius=68;
+    function perspectiveView(t,signA){
+      // Looking into the shaft, +z projects towards the viewer (down and left).
+      // The front and far x-y planes retain the same handedness as the end view.
+      const x=121,y=115,r=45, dx=79,dy=-43;
+      const A=pos(x,y,r,t+180), B=pos(x,y,r,t);
+      const far=p=>[p[0]+dx,p[1]+dy];
+      const Af=far(A), Bf=far(B);
+      let s=line(60,148,248,46,'stroke="#9aa6a2" stroke-width="4.5" stroke-linecap="round"');
+      s+=line(...Af,...Bf,'stroke="#9b8965" stroke-width="5" stroke-linecap="round"');
+      // Line leaders always point to the middle of the far connection / axis.
+      s+='<path d="M'+(x+dx)+' '+(y+dy)+' L230 24 H263" fill="none" stroke="#9d9b86" stroke-width="1.3"/>'+text(274,20,'远端连接边',13,'#565f56');
+      const drawSide=(p,pf,sign,name,col,side)=>{
+        const lip=[x+5*side*Math.cos(t*rad),y-5*side*Math.sin(t*rad)];
+        let v=line(...p,...pf,'stroke="'+col+'" stroke-width="6" stroke-linecap="round"');
+        if(sign){
+          const start=sign<0?.42:.68, end=sign<0?.68:.42;
+          v+=line(p[0]+dx*start,p[1]+dy*start,p[0]+dx*end,p[1]+dy*end,'stroke="#fffdf8" stroke-width="5.5" stroke-linecap="round"')+
+            line(p[0]+dx*start,p[1]+dy*start,p[0]+dx*end,p[1]+dy*end,'stroke="#17354a" stroke-width="2.4" marker-end="url(#'+id+'i)"');
+        }
+        v+=line(...p,...lip,'stroke="'+col+'" stroke-width="3.3" opacity=".72" stroke-linecap="round"');
+        v+=line(...lip,lip[0]-20,lip[1]+11,'stroke="'+col+'" stroke-dasharray="3 3" stroke-width="2.5"');
+        v+=circle(...p,9,'fill="'+col+'" stroke="#fffdf8" stroke-width="1.3"')+text(p[0],p[1]+4,name,11,'white','font-weight="800"');
+        return v;
+      };
+      // Draw the raised wire last where their projections overlap.
+      const sides=[[A,Af,signA,'A','#ad4730',-1],[B,Bf,-signA,'B','#385192',1]];
+      sides.sort((a,b)=>a[0][1]-b[0][1]);
+      for (const args of sides) s+=drawSide(...args);
+      s+=text(52,169,'近端 · 从这里看',13,'#496466')+text(251,168,'黑箭头：电流',13,'#17354a');
+      perspective.innerHTML=s;
+    }
+    function magneticField() {
+      let svg='';
+      for (const y of [52,96,141,186,230]) {
+        svg+=line(62,y,478,y,'stroke="#80b5a6" stroke-width="1.6" opacity=".62"');
+        for (const x of [122,410]) svg+=line(x-12*field,y,x+12*field,y,'stroke="#318a7e" stroke-width="2" marker-end="url(#'+id+'field)"');
+      }
+      const pole=(x,w,t)=>'<rect x="'+x+'" y="29" width="'+w+'" height="224" rx="9" fill="'+(t==='N'?'#b65036':'#304e78')+'"/>'+text(x+w/2,148,t,26,'white','font-weight="800"');
+      svg += pole(12,51,field>0?'N':'S')+pole(477,51,field>0?'S':'N');
+      q('[data-field]').innerHTML=svg;
+    }
+    function currentDot(x,y,sign,colour) {
+      let s=circle(x,y,14,'fill="#fffdf6" stroke="'+colour+'" stroke-width="3.3"');
+      if (sign>0) s+=circle(x,y,4.8,'fill="#17354a"');
+      if (sign<0) s+='<path d="M'+fmt(x-5)+' '+fmt(y-5)+'l10 10 m0 -10 l-10 10" stroke="#17354a" stroke-width="2.7" stroke-linecap="round"/>';
+      return s;
+    }
+    function force(x,y,sign) {
+      if (!sign) return '';
+      const sy=-sign;
+      return line(x,y+19*sy,x,y+49*sy,'stroke="#713b84" stroke-width="4.5" stroke-linecap="round" marker-end="url(#'+id+'force)"');
+    }
+    const stat=(...arr)=>arr.map(a=>'<span>'+a+'</span>').join('');
+    function wire(updateText) {
+      const fs=power?current*field:0, y=my-displacement*fs;
+      panel.innerHTML=line(mx-47,my,mx+47,my,'stroke="#adaba8" stroke-dasharray="3 5"')+
+        (displacement>4?circle(mx,my,13,'fill="none" stroke="#8b999c" stroke-dasharray="3 5"'):'')+
+        force(mx,y,fs)+currentDot(mx,y,power?current:0,'#17354a')+
+        text(mx+61,y+5,power?(current>0?'电流朝你':'电流向里'):'无电流',17)+
+        (fs?text(mx-36,y-42*fs+4,fs>0?'力 ↑':'力 ↓',18,'#713b84','font-weight="750"'):'');
+      if (!updateText) return;
+      meter.textContent=power?'电路闭合':'电路断开'; q('[data-act="power"]').textContent=power?'断开电路':'合上电路';
+      info.innerHTML=power?'<strong>伸出左手，让三个手指互相垂直。</strong> 食指顺着 magnetic field 指'+(field>0?'右':'左')+'，中指顺着 current 指'+(current>0?'向你':'向屏内')+'。看拇指，force 朝'+(fs>0?'上':'下')+'。先只反接电池，再交换 N、S。':'<strong>现在 current 为零。</strong> 磁铁之间仍有 magnetic field，导线却不再受到原先的磁力。';
+      data.innerHTML=stat('magnetic field '+(field>0?'→':'←'),'current '+(power?(current>0?'⊙ 朝你':'⊗ 向里'):'0'),'force '+(fs>0?'↑ 向上':fs<0?'↓ 向下':'0'));
+    }
+    function rotor(a) {
+      const t=norm(a);
+      const cs=Math.cos(t*rad);
+      const gap=split && Math.abs(cs)<Math.sin(4.25*rad);
+      const signA=gap?0:(split&&cs<0?1:-1);
+      perspectiveView(t,signA);
+      const A=pos(mx,my,radius,t+180), B=pos(mx,my,radius,t);
+      const horizontal=Math.abs(cs);
+      let svg=circle(mx,my,radius,'fill="none" stroke="#aebcb2" stroke-width="1.4" stroke-dasharray="3 6"')+
+        line(mx,36,mx,247,'stroke="#a5afa5" stroke-dasharray="3 5"')+
+        text(mx,271,'转轴正对你',14,'#5b6c6c');
+      svg+=line(A[0],A[1],B[0],B[1],'stroke="#a19b86" stroke-width="7" stroke-linecap="round"')+
+        line(A[0],A[1],B[0],B[1],'stroke="#e8d9b8" stroke-width="3"')+
+        circle(mx,my,7,'fill="#667475" stroke="#f9f8ef" stroke-width="2"');
+      // A and B always follow the physical copper, including after a half turn.
+      for (const [p,sign,name,col,k] of [[A,signA,'A','#ad4730',-1],[B,-signA,'B','#385192',1]]) {
+        const lx=p[0]+(horizontal>.37?Math.sign(p[0]-mx):k)*29;
+        svg+=force(...p,sign)+currentDot(...p,sign,col)+circle(lx,p[1],10.5,'fill="'+col+'"')+text(lx,p[1]+4,name,12,'white','font-weight="800"');
+      }
+      panel.innerHTML=svg;
+      const shown=Math.round(a)===360?360:Math.round(t); out.textContent=shown+'°';
+      if(slider) slider.value=String(shown);
+      meter.textContent=shown+'° · '+(split?'自动换向':'固定接线');
+      const side=horizontal<.035?'中线上':cs>0?'左侧':'右侧';
+      const exact=Math.abs(cs)<.0001;
+      const turn=gap||exact?'turning effect = 0':(!split&&cs<0?'turning effect ↻ clockwise':'turning effect ↺ anticlockwise');
+      data.innerHTML=stat('A 在'+side,'A 边 current '+(signA<0?'⊗ 向里':signA>0?'⊙ 朝你':'0'),'A 边 force '+(signA<0?'↓':signA>0?'↑':'0'),turn);
+      if (split) {
+        const activeSide=cs<0?'B':'A';
+        const closed=gap?'两侧的 brushes 正对绝缘缝，current 短暂中断。':'正极的 brush 接半环 '+activeSide+'，负极的 brush 接半环 '+(activeSide==='A'?'B':'A')+'。';
+        grip.innerHTML='<g transform="rotate('+fmt(-t)+' 264 52)"><circle cx="264" cy="52" r="35" fill="#eeeade" stroke="#d1d0c0"/><path d="M261.4 17.1 A35 35 0 0 0 261.4 86.9" fill="none" stroke="#ad4730" stroke-width="11"/><path d="M266.6 17.1 A35 35 0 0 1 266.6 86.9" fill="none" stroke="#385192" stroke-width="11"/></g>'+
+          [ ['A',t+180,'#ad4730'],['B',t,'#385192'] ].map(([k,ag,c])=>{const p=pos(264,52,24,ag);return text(p[0],p[1]+5,k,15,c,'font-weight="850"');}).join('')+circle(264,52,4,'fill="#697779"');
+        contact.innerHTML='<strong>A 半环一直连 A 导线。</strong> '+closed;
+        info.innerHTML=gap?'<strong>看固定的 brushes。</strong> 两个半环之间有绝缘缝。正在转动的 coil 靠惯性越过这里，随后两侧的 brush 各自接上另一个半环。':
+          cs<0?'<strong>A 已到右侧。</strong> 正极的 brush 现在接 B 半环，A 边的 current 朝你，force 向上。右边向上、左边向下，coil 仍然沿 anticlockwise 方向转动。':
+          '<strong>跟住橙色 A。</strong> 它位于左侧，current 向里，force 向下。依次点「换接前」「间隙」「换接后」，看下方正极的 brush 先后接上哪个半环。';
+      } else {
+        info.innerHTML=exact?'<strong>两个 force 都还在，turning effect 却为零。</strong> 沿两个箭头画直线，它们都穿过转轴。正在转动的 coil 靠惯性越过这里。':
+          cs<0?'<strong>A 已到右侧，force 仍朝下。</strong> 接线固定，A 边的 current 保持原方向。现在右侧向下推，产生 clockwise 的 turning effect，使原先的转动减慢。':
+          '<strong>左边向下，右边向上。</strong> 两个 force 大小相等，整个 coil 没有上下平移。它们分别推轴的两边，coil 便沿 anticlockwise 方向转。按「从头放开 coil」，跟住橙色 A。';
+      }
+      host.querySelectorAll('[data-act^="set"]').forEach(b=>{b.dataset.active=Math.abs(Number(b.dataset.act.slice(3))-shown)<.6?'yes':'no';});
+    }
+    function stop() {
+      running=false; cancelAnimationFrame(frame); prev=null; lastPaint=0;
+      if (!isWire) main.textContent=split?'播放慢动作':'从头放开 coil';
+    }
+    function animate(now) {
+      if (!running||disposed) return;
+      if (prev===null) prev=now;
+      const dt=Math.min(.035,(now-prev)/1000); prev=now;
+      if (isWire) {
+        const elapsed=Math.min(1,(now-started)/650);
+        displacement=24*elapsed*elapsed; wire(false);
+        if (elapsed>=1){stop();return;}
+      } else {
+        // Fixed wiring: magnetic torque changes sign at dead centre; mild damping
+        // eventually lets the coil settle. Switching mode is a slow turntable view.
+        if (split) {angle+=dt*33;if(angle>=360){angle=360;rotor(angle);stop();return;}}
+        else {
+          velocity+=(2.6*Math.cos(angle*rad)-.42*velocity)*dt;
+          angle+=velocity*dt/rad;
+          if (Math.abs(angle-90)<.3 && Math.abs(velocity)<.01){angle=90;rotor(angle);stop();return;}
+        }
+        if (!lastPaint || now-lastPaint>=32){rotor(angle);lastPaint=now;}
+      }
+      frame=requestAnimationFrame(animate);
+    }
+    function playWire(){
+      stop(); displacement=0;wire(true);
+      if (!power)return;
+      if(reduced){displacement=24;wire(false);return;}
+      started=performance.now();running=true;frame=requestAnimationFrame(animate);
+    }
+    function click(e) {
+      const btn=e.target.closest('button[data-act]'); if(!btn || !host.contains(btn))return;
+      const act=btn.dataset.act;
+      if(isWire){
+        if(act==='reverseI')current*=-1; if(act==='reverseB')field*=-1; if(act==='power')power=!power;
+        magneticField(); playWire();return;
+      }
+      if(act==='go'){
+        if(running){stop();return;}
+        if(!split||angle>=359.99){angle=0;velocity=0;}
+        running=true;main.textContent='暂停';frame=requestAnimationFrame(animate);return;
+      }
+      stop();angle=act==='reset'?0:Number(act.slice(3));velocity=0;rotor(angle);
+    }
+    function slide(){stop();angle=Number(slider.value);velocity=0;rotor(angle);}
+    host.addEventListener('click',click);
+    if(slider) slider.addEventListener('input',slide);
+    magneticField();
+    if(isWire)wire(true);else rotor(0);
+    return function cleanup(){disposed=true;stop();host.removeEventListener('click',click);if(slider)slider.removeEventListener('input',slide);};
+  };
+})();
+
+</script>
+<script>
+window.Labs = window.Labs || {};
+
+window.Labs.generator = function generatorLab(host, scene) {
+  const css = `
+    .gen-shell{--gen-ink:#112843;--gen-teal:#0e7970;--gen-rust:#aa4e30;--gen-edge:#d9dfd7;color:var(--gen-ink);container:gen / inline-size;font-family:inherit}
+    .gen-shell *{box-sizing:border-box}
+    .gen-grid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:10px;align-items:stretch}
+    .gen-pane{background:#fffdf8;border:1px solid var(--gen-edge);border-radius:14px;overflow:hidden;min-width:0;display:flex;flex-direction:column;justify-content:center}
+    .gen-pane svg{width:100%;height:auto;display:block;overflow:visible;font-family:inherit}
+    .gen-label{font-size:.82rem;font-weight:700;letter-spacing:.02em;line-height:1.4;padding:11px 13px 0;margin:0;color:var(--gen-ink)}
+    .gen-small{font-size:.78rem;line-height:1.55;margin:0;padding:3px 13px 12px;color:#41576b}
+    .gen-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}
+    .gen-row .gen-key{font-size:.82rem;font-weight:700;color:#405769;margin-right:3px}
+    .gen-shell button{font:inherit;font-weight:650;letter-spacing:0;font-size:.84rem;line-height:1.3;min-height:35px;border:1px solid #c9d4c9;background:#fffdf8;color:var(--gen-ink);border-radius:8px;padding:6px 11px;cursor:pointer}
+    .gen-shell button[aria-pressed="true"]{background:#e2f1eb;border-color:#43897b;color:#105b50;box-shadow:inset 0 0 0 1px #43897b}
+    .gen-shell button.gen-primary{color:white;border-color:#116d65;background:#116d65}
+    .gen-shell button:focus-visible,.gen-shell input:focus-visible{outline:3px solid #cc873c;outline-offset:2px}
+    .gen-shell button:hover{filter:brightness(.96)}
+    .gen-shell input[type=range]{min-width:90px;flex:1 1 120px;padding:0;margin:0;accent-color:#0e7970;width:auto}
+    .gen-row output{font-size:.82rem;font-variant-numeric:tabular-nums;min-width:3.5em;text-align:right}
+    .gen-note{background:#eaf4ef;border-left:3px solid #267d70;border-radius:0 9px 9px 0;padding:9px 12px;margin-top:11px;font-size:.88rem;line-height:1.55;color:#172f3b}
+    .gen-note b{color:#155b53}
+    @container gen (max-width:615px){.gen-grid{grid-template-columns:1fr}.gen-pane svg{max-height:236px}.gen-label{padding:9px 12px 0}.gen-small{padding-bottom:8px}}
+    @media(prefers-reduced-motion:reduce){.gen-shell *{scroll-behavior:auto}}
+  `;
+  const ink = '#112843', teal = '#0e7970', rust = '#ad5033', grey = '#667b83', pale = '#cfdfd6';
+  const tau = 2 * Math.PI;
+  const inducing = scene === 'induce';
+  const comparing = scene === 'graph';
+  let frame = 0, running = false, lastPaint = -1000, runStart = 0, runFrom = 0;
+  let time = 0, phase = 0, mode = 'base', trace = false;
+  let across = true, direction = 1, closed = true, completed = false;
+  const svg = (width, height, label, body) => '<svg role="img" aria-label="' + label + '" viewBox="0 0 ' + width + ' ' + height + '">' + body + '</svg>';
+  const line = (x,y,x2,y2,color,w=2,extra='') => '<line x1="'+x+'" y1="'+y+'" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'" stroke-width="'+w+'" stroke-linecap="round" '+extra+'/>';
+  const path = (d,color,w=2,extra='') => '<path d="'+d+'" stroke="'+color+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" fill="none" '+extra+'/>';
+  const circle = (x,y,r,fill,stroke='none',w=1) => '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'"/>';
+  const label = (x,y,t,size=13,color=ink,anchor='start',weight=500) => '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="'+size+'" font-weight="'+weight+'" fill="'+color+'">'+t+'</text>';
+  const rect = (x,y,w,h,fill,r=0,stroke='none') => '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'" stroke="'+stroke+'"/>';
+  function arrow(x,y,x2,y2,color,w=2,head=7) {
+    const a=Math.atan2(y2-y,x2-x), tx=x2-head*Math.cos(a), ty=y2-head*Math.sin(a);
+    const dx=head*.5*Math.sin(a), dy=-head*.5*Math.cos(a);
+    return line(x,y,tx,ty,color,w)+'<path d="M '+x2+' '+y2+' L '+(tx+dx)+' '+(ty+dy)+' L '+(tx-dx)+' '+(ty-dy)+' Z" fill="'+color+'"/>';
+  }
+  const press = (id,txt,selected=false,main=false) => '<button type="button" data-gen="'+id+'" '+(main?'class="gen-primary" ':'')+(selected?'aria-pressed="true"':'')+'>'+txt+'</button>';
+  const pane = (title, id, text) => '<div class="gen-pane"><p class="gen-label">'+title+'</p><div data-view="'+id+'"></div><p class="gen-small">'+text+'</p></div>';
+  host.innerHTML = '<style>'+css+'</style><div class="gen-shell"><div class="gen-grid">'+
+    (inducing
+     ? pane('在 magnetic field 中移动一根导线','machine','P 是靠近你的端点，Q 在纸面深处。黑箭头显示推动的方向。')+pane('把这根导线接入电路','extra','电表的正端接 Q。正的 current 读数表示它在外电路中从 Q 流向 P。')
+     : pane('从转轴前方看 coil','machine','A、B 是同一个 coil 的两条长边。黑箭头显示 A 此刻的运动方向。')+
+       (comparing?pane('看同样长的 2 秒','extra','虚线是原设定，实线是当前设定。两个点对应同一时刻。'):pane('两只完整的 slip rings','extra','浅灰色的 brushes 固定。A 始终接 X，B 始终接 Y。电表读的是 X 相对 Y 的电压。')))+
+    '</div><div data-controls></div><div class="gen-note" data-gen-note></div></div>';
+  const root = host.querySelector('.gen-shell'), controls = root.querySelector('[data-controls]');
+  const machine = root.querySelector('[data-view="machine"]'), extra = root.querySelector('[data-view="extra"]'), note = root.querySelector('[data-gen-note]');
+  controls.innerHTML = inducing ?
+    '<div class="gen-row"><span class="gen-key">相对于 magnetic field</span>'+press('across','横着切过',true)+press('along','平行移动')+press('reverse','反向推动')+'</div>'+
+    '<div class="gen-row"><span class="gen-key">外电路</span>'+press('closed','闭合',true)+press('open','断开')+press('run','推动一次',false,true)+press('stop','停住导线')+'</div>' :
+    (comparing?'<div class="gen-row"><span class="gen-key">只改一项</span>'+press('base','原设定',true)+press('speed','转速 ×2')+press('turns','turns ×2')+press('field','magnetic field ×2')+'</div><div class="gen-row"><span class="gen-key">曲线显示</span>'+press('full','整幅图',true)+press('trace','随转动逐段画出')+'</div>':'')+
+    '<div class="gen-row">'+press('run','慢放转动',false,true)+press('step',comparing?'下一个 0.25 s 刻度':'下一个 ¼ 圈刻度')+
+    '<input data-gen-range type="range" aria-label="'+(comparing?'图像上的时刻（秒）':'从起点转过的角度')+'" min="0" max="'+(comparing?'2':'360')+'" step="'+(comparing?'.005':'1')+'" value="0"><output data-gen-output></output></div>'+
+    (!comparing?'<div class="gen-row"><span class="gen-key">查看瞬间</span>'+[0,90,180,270,360].map(x=>press('angle'+x,x+'°')).join('')+'</div>':'');
+  const range = root.querySelector('[data-gen-range]'), out = root.querySelector('[data-gen-output]');
+  const pick = (id) => root.querySelector('[data-gen="'+id+'"]');
+  function setPressed(key,on) {const btn=pick(key); if(btn) btn.setAttribute('aria-pressed',String(on));}
+  const fieldLines = (left,right,ys) => ys.map(y=>arrow(left,y,right,y,'#b8cfc1',1.35,6)).join('');
+  function poles(l,r,y,w,h) {
+    return rect(l,y,w,h,'#f0dbd0',7)+rect(r,y,w,h,'#d5e5ed',7)+
+      label(l+w/2,y+h/2+6,'N',20,'#954124','middle',700)+label(r+w/2,y+h/2+6,'S',20,'#315d75','middle',700);
+  }
+  function wirePicture() {
+    const progress = !running && !completed ? .5 : Math.min(time/3,1);
+    const amount=(progress-.5)*2*direction;
+    const x=165+(across?0:amount*64), y=114+(across?-amount*43:0);
+    const xq=x+30, yq=y-19;
+    const electrical=running && across;
+    const tipX=across?0:direction*35, tipY=across?-direction*34:0;
+    let art=fieldLines(48,310,[47,70,93,116,139,162,185])+poles(5,314,53,39,121);
+    const guide = across ? line(165,168,165,57,'#8497a3',1,'stroke-dasharray="3 5"') : line(90,114,241,114,'#8497a3',1,'stroke-dasharray="3 5"');
+    art+=guide+line(x,y,xq,yq,'#3f5569',12)+line(x,y,xq,yq,'#dda367',7)+circle(xq,yq,5,'#f0c58c',ink,1.2)+circle(x,y,7,'#f0c58c',ink,1.6);
+    art+=label(x-10,y+18,'P',15,ink,'end',700)+label(xq+9,yq-3,'Q',15,ink,'start',700);
+    art+=arrow(x+5,y-3,x+5+tipX,y-3+tipY,ink,3,8);
+    if(electrical) art+=label(xq+11,yq+17,direction===1?'＋':'−',18,rust,'start',800)+label(x-8,y-10,direction===1?'−':'＋',18,rust,'end',800);
+    art+=label(180,214,'magnetic field 恒定，N → S',13,grey,'middle');
+    return svg(360,226,'运动的直导线和水平向右的磁场',art);
+  }
+  function metersPicture() {
+    const voltage=running&&across?direction:0, current=closed?voltage:0;
+    let art=line(57,112,57,157,ink,2.4)+line(57,157,99,157,ink,2.4)+line(245,157,289,157,ink,2.4)+line(289,112,289,157,ink,2.4);
+    art+=line(57,105,289,105,'#bd8754',3.5)+rect(137,95,73,17,'#fffdf8',4)+label(174,108,'运动导线',12,ink,'middle',600);
+    art+=circle(57,105,5,'#fffdf8',ink,2)+circle(289,105,5,'#fffdf8',ink,2)+label(46,109,'Q',14,ink,'end',700)+label(300,109,'P',14,ink,'start',700);
+    art+=line(99,157,111,157,ink)+circle(112,157,3.3,ink)+circle(148,157,3.3,ink)+line(112,157,146,closed?157:140,ink,2.6)+line(148,157,169,157,ink);
+    art+=rect(169,151,30,12,'#fffdf8',1,ink)+line(199,157,245,157,ink);
+    art+=label(130,180,closed?'开关闭合':'开关断开',12,grey,'middle')+label(186,180,'电阻',12,grey,'middle');
+    if(current) art+=current>0?arrow(65,145,92,145,teal,2.4):arrow(92,145,65,145,teal,2.4);
+    art+=label(67,29,'induced e.m.f.',14,ink,'middle',600)+label(241,29,'外电路 current',14,ink,'middle',600);
+    const meter=(x,v)=>rect(x-53,40,106,46,v?'#e2f1eb':'#eff1ec',7)+label(x,70,v>0?'正向 ＋':v<0?'反向 −':'0',v?18:23,v?teal:grey,'middle',700);
+    art+=meter(71,voltage)+meter(240,current);
+    return svg(350,205,'导线两端电压与外电路电流的实时读数',art);
+  }
+  function coilPicture(angle) {
+    const a=angle*Math.PI/180, sx=Math.sin(a), sy=-Math.cos(a), vx=Math.cos(a), vy=Math.sin(a);
+    const cx=202, cy=133, radius=55, bx=-43, by=-23, rx=255, ry=161, tx=290, ty=180;
+    const ax=cx+radius*sx, ay=cy+radius*sy, dx=cx-radius*sx, dy=cy-radius*sy;
+    let art=fieldLines(54,335,[59,83,107,131,155,179])+poles(8,342,65,40,103);
+    art+=line(cx+bx-13,cy+by-7,tx+29,ty+15,'#9aa6a1',2.4,'stroke-dasharray="3 4"');
+    art+=line(ax+bx,ay+by,dx+bx,dy+by,'#536477',3.2)+line(dx+bx,dy+by,dx,dy,rust,4.6)+line(ax+bx,ay+by,ax,ay,teal,4.6);
+    art+=line(dx,dy,cx-8*sx,cy-8*sy,rust,2.4)+line(cx-8*sx,cy-8*sy,tx-8*sx,ty-8*sy,rust,2.4);
+    art+=line(ax,ay,cx+8*sx,cy+8*sy,teal,2.4)+line(cx+8*sx,cy+8*sy,rx+8*sx,ry+8*sy,teal,2.4);
+    art+=circle(rx,ry,8,'none',teal,3)+circle(tx,ty,8,'none',rust,3);
+    art+=circle(rx+8*sx,ry+8*sy,2.8,teal)+circle(tx-8*sx,ty-8*sy,2.8,rust);
+    art+=rect(rx-3,ry+8,6,11,'#697a88',1.2)+rect(tx-3,ty+8,6,11,'#697a88',1.2);
+    art+=line(rx,ry+19,rx,215,teal,1.7)+line(tx,ty+19,tx,215,rust,1.7);
+    art+=label(rx,232,'X',14,teal,'middle',800)+label(tx,232,'Y',14,rust,'middle',800);
+    art+=circle(ax,ay,9,teal,'#fffdf8',1.5)+circle(dx,dy,9,rust,'#fffdf8',1.5);
+    art+=label(ax,ay+4,'A',11,'#fff','middle',800)+label(dx,dy+4,'B',11,'#fff','middle',800);
+    const tipBaseX=ax+14*sx, tipBaseY=ay+14*sy;
+    art+=arrow(tipBaseX-3*vx,tipBaseY-3*vy,tipBaseX+27*vx,tipBaseY+27*vy,ink,3,9);
+    art+=label(10,28,'magnetic field  N → S',13,grey,'start',650)+label(375,28,Math.round(angle)+'°',16,ink,'end',750);
+    return svg(390,241,'转动线圈，A 边的切向运动、滑环及端子 X 和 Y',art);
+  }
+  function ringPicture(angle, value) {
+    const a=angle*Math.PI/180;
+    let art=label(47,32,'A 的线端',12,teal,'middle',650)+label(144,32,'B 的线端',12,rust,'middle',650);
+    const ring=(x,y,color,rot,k) => {
+      const dx=Math.sin(rot), dy=-Math.cos(rot), r=24;
+      return line(x,y,x+r*dx,y+r*dy,color,2.5)+circle(x,y,r,'none',color,4)+circle(x+r*dx,y+r*dy,4.5,color,'#fffdf8',1.1)+
+        rect(x-6,y+r,12,13,'#7b8790',2)+line(x,y+r+13,x,145,color,2.5)+label(x,161,k,15,color,'middle',800);
+    };
+    art+=ring(52,76,teal,a,'X')+ring(143,76,rust,a+Math.PI,'Y')+line(194,29,194,165,'#dee3dc',1);
+    art+=label(255,48,'电压 X − Y',13,ink,'middle',650);
+    art+=path('M 213 107 A 44 44 0 0 1 297 107','#bccac3',4)+line(255,71,255,78,grey,1.5);
+    const rad=value*1.15;
+    art+=arrow(255,112,255+38*Math.sin(rad),112-38*Math.cos(rad),ink,2.5,5)+circle(255,112,3,ink)+label(207,120,'−',13,rust,'middle')+label(301,120,'+',13,teal,'middle');
+    const v=Math.abs(value)<.005?0:value;
+    art+=label(255,152,(v>0?'+':'')+v.toFixed(2)+' V',17,ink,'middle',700);
+    return svg(320,180,'两只完整滑环跟随线圈旋转，电刷固定，电压表显示极性',art);
+  }
+  const speedFactor=()=>mode==='speed'?2:1;
+  const amp=()=>mode==='base'?1:2;
+  function graphPicture(seconds) {
+    const l=47,r=313,top=26,bottom=167,mid=(top+bottom)/2,ys=(bottom-top)/4.5;
+    const mx=t=>l+(r-l)*t/2, my=v=>mid-ys*v;
+    let art='';
+    for(const v of [-2,-1,0,1,2]) art+=line(l,my(v),r,my(v),v===0?'#8b9f9d':'#dfe7df',v===0?1.4:1)+label(l-7,my(v)+4,v>0?'+'+v:v,12,grey,'end');
+    for(const t of [0,.5,1,1.5,2]) art+=line(mx(t),top,mx(t),bottom,'#e4e8e2',1)+label(mx(t),bottom+16,t,12,grey,'middle');
+    art+=label(l,15,'induced e.m.f. / V',12,ink,'start',600)+label(r,bottom+32,'time / s',12,ink,'end',600);
+    function curve(factor,amplitude,color,stroke,opts) {
+      const end=trace?seconds:2, samples=Math.max(1,Math.ceil(end*80));
+      let d='';for(let i=0;i<=samples;i++){const t=i*end/samples;d+=(i?' L':'M')+mx(t).toFixed(2)+' '+my(amplitude*Math.sin(Math.PI*t*factor)).toFixed(2);}
+      return path(d,color,stroke,opts);
+    }
+    art+=curve(1,1,'#687987',2,'stroke-dasharray="4 4"')+curve(speedFactor(),amp(),teal,2.8,'');
+    art+=line(mx(seconds),top,mx(seconds),bottom,rust,1.2,'stroke-dasharray="3 3"');
+    art+=circle(mx(seconds),my(Math.sin(Math.PI*seconds)),4.5,'#fffdf8','#687987',1.5);
+    art+=circle(mx(seconds),my(amp()*Math.sin(Math.PI*seconds*speedFactor())),4,teal,'#fffdf8',1);
+    return svg(330,207,'原曲线与当前电动势曲线共用两秒时间轴及伏特刻度',art);
+  }
+  function paint() {
+    if(inducing) {
+      machine.innerHTML=wirePicture();extra.innerHTML=metersPicture();
+      setPressed('across',across);setPressed('along',!across);setPressed('closed',closed);setPressed('open',!closed);
+      const movement=across?(direction===1?'向上':'向下'):(direction===1?'向右':'向左');
+      const v=direction===1?'正':'负', currentText=direction===1?'Q → P':'P → Q';
+      const whileMoving=!across?'导线平行于 magnetic field 移动，induced e.m.f. 和 current 都为零。':'导线横切 magnetic field，Q 相对 P 的电压为'+v+'。'+(closed?'电路闭合，外电路中的 current 沿 '+currentText+' 流动。':'开关断开，两端仍有 induced e.m.f.，外电路中的 current 为零。');
+      note.innerHTML=running?'<b>正在'+movement+'推动。</b> '+whileMoving:completed?'<b>导线已停，两个读数都回到零。</b> 刚才'+movement+'移动时，'+whileMoving:'<b>先看导线静止的瞬间。</b> 两个读数都是零。点“推动一次”，看看导线'+movement+'移动时读数怎样变化。';
+      pick('run').textContent=running?'重做这次推动':'推动一次';
+      return;
+    }
+    const angle=comparing?((time*180*speedFactor())%360 || (time>0?360:0)):phase;
+    const val=Math.sin(angle*Math.PI/180);
+    machine.innerHTML=coilPicture(angle);
+    extra.innerHTML=comparing?graphPicture(time):ringPicture(angle,val);
+    pick('run').textContent=running?'定格这一刻':'慢放转动';
+    if(comparing) {
+      ['base','speed','turns','field'].forEach(m=>setPressed(m,m===mode));
+      setPressed('trace',trace);setPressed('full',!trace);
+      range.value=time;out.textContent=time.toFixed(2)+' s';
+      const words={base:'2 秒刚好走完一个波形，所以 period = 2 s，frequency = 0.5 Hz。向上最高点的读数是 1 V，这就是 peak。',speed:'2 秒走完两个波形。period 缩短到 1 s，frequency 升到 1 Hz。导线切得更快，peak 也升到 2 V。',turns:'每一匝产生的 induced e.m.f. 会相加。匝数加倍后，peak 升到 2 V。每圈仍用 2 s，所以 period 不变。',field:'同一个 coil 在更强的 magnetic field 中以原速转动，peak 升到 2 V。每圈仍用 2 s，所以 period 不变。'};
+      note.innerHTML='<b>'+({base:'从原设定读图。',speed:'只把转速加倍。',turns:'只把 turns 加倍。',field:'只把 magnetic field 的强度加倍。'})[mode]+'</b> '+words[mode];
+    } else {
+      range.value=phase;out.textContent=Math.round(phase)+'°';
+      [0,90,180,270,360].forEach(x=>setPressed('angle'+x,Math.abs(phase-x)<.1));
+      let words;
+      if(Math.abs(val)<1e-8) words=(Math.cos(angle*Math.PI/180)>0?'A 边正向右，与 magnetic field 同向。':'A 边正向左，与 magnetic field 反向。')+'两条长边都沿着磁场线走。coil 仍在转，可是这一刻的 induced e.m.f. 为零。';
+      else if(val>1-1e-8) words='A 边正向下，垂直穿过 magnetic field，切割最快。X 的电势高于 Y，电表指到正的 peak。';
+      else if(val< -1+1e-8) words='同一条 A 边现在正向上，切割最快。它仍连 X，但 X 的电势低于 Y，电表指到负的 peak。';
+      else words=val>0?'A 的运动有向下的分量，X 的电势高于 Y。看黑箭头，有多少运动是横着穿过 magnetic field 的？':'A 的运动有向上的分量，X 的电势低于 Y。每只 brush 接触的 slip ring 始终是原来那一只。';
+      note.innerHTML='<b>'+Math.round(phase)+'° 的运动瞬间。</b> '+words;
+    }
+  }
+  function cancel() {running=false;if(frame) cancelAnimationFrame(frame);frame=0;}
+  function animate(now) {
+    if(!running) return;
+    const dt=(now-runStart)/1000;
+    if(inducing) {
+      time=Math.min(3,dt);if(time>=3){completed=true;cancel();paint();return;}
+    } else if(comparing) {
+      time=Math.min(2,runFrom+dt*.4);if(time>=2){cancel();paint();return;}
+    } else {
+      phase=(runFrom+dt*45)%360;
+    }
+    if(now-lastPaint>=1000/28){paint();lastPaint=now;}
+    frame=requestAnimationFrame(animate);
+  }
+  function play() {
+    cancel();running=true;runStart=performance.now();lastPaint=-1000;
+    if(inducing) {time=0;completed=false;}
+    else if(comparing) {if(time>=2)time=0;runFrom=time;}else{runFrom=phase;}
+    paint();frame=requestAnimationFrame(animate);
+  }
+  function click(e) {
+    const b=e.target.closest('button[data-gen]');if(!b||!root.contains(b))return;
+    const k=b.dataset.gen;
+    if(inducing) {
+      if(k==='run') {play();return;}
+      if(k==='stop'){if(running){cancel();completed=true;}paint();return;}
+      if(k==='closed'||k==='open'){closed=k==='closed';play();return;}
+      if(k==='across'||k==='along')across=k==='across';
+      if(k==='reverse')direction*=-1;
+      play();return;
+    }
+    if(k==='run'){if(running){cancel();paint();}else play();return;}
+    if(k==='full'||k==='trace'){trace=k==='trace';paint();return;}
+    cancel();
+    if(k==='step'){if(comparing)time=time>=2?0:Math.min(2,Math.floor(time*4+1.0000001)/4);else phase=phase>=360?0:Math.min(360,90*Math.floor(phase/90+1.0000001));}
+    else if(k.startsWith('angle'))phase=Number(k.slice(5));
+    else if(comparing)mode=k;
+    paint();
+  }
+  function seek(){cancel();if(comparing)time=Number(range.value);else phase=Number(range.value);paint();}
+  root.addEventListener('click',click);
+  if(range)range.addEventListener('input',seek);
+  paint();
+  return function cleanup(){cancel();root.removeEventListener('click',click);if(range)range.removeEventListener('input',seek);};
+};
+
+</script>
+<script>
+(function () {
+  'use strict';
+  window.Labs = window.Labs || {};
+  let instance = 0;
+  const css = `
+  .len-lab{--len-ink:#112843;--len-teal:#0e7970;--len-red:#b45034;--len-blue:#375e97;--len-muted:#55636c;color:var(--len-ink);font-family:inherit;container-type:inline-size;line-height:1.55;min-width:0}
+  .len-lab *{box-sizing:border-box}
+  .len-lab button,.len-lab input{font:inherit}
+  .len-controls,.len-player{display:flex;align-items:center;flex-wrap:wrap;gap:9px 16px}
+  .len-controlgroup{display:inline-flex;gap:4px;align-items:center;flex-wrap:wrap}
+  .len-ctlname{font-size:.83rem;font-weight:700;margin-right:5px}
+  .len-lab button{border:1px solid #bdc9c5;border-radius:8px;background:#fffefa;color:var(--len-ink);padding:6px 12px;line-height:1.35;cursor:pointer;min-height:37px;font-size:.87rem;font-weight:600}
+  .len-lab button[aria-pressed=true]{background:#e0f1eb;color:#085d57;border-color:#0e7970}
+  .len-lab button.len-main{background:#0e7970;color:white;border-color:#0e7970}
+  .len-lab button:focus-visible,.len-lab input:focus-visible{outline:3px solid #3278c2;outline-offset:2px}
+  .len-stage{border:1px solid #ccd6d0;border-radius:14px;background:#fffdf8;margin:12px 0;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.72fr) minmax(148px,.72fr)}
+  .len-side,.len-inset{min-width:0;padding:9px 10px 3px}
+  .len-inset{border-left:1px solid #d9dfd8;background:#f3f6f0;display:flex;flex-direction:column;align-items:center}
+  .len-stage svg{width:100%;display:block;overflow:visible}
+  .len-cap{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:.76rem;font-weight:650;line-height:1.35;color:var(--len-muted);margin:1px 3px 2px}
+  .len-cap em{color:#0b6d65;font-style:normal;font-weight:750}
+  .len-inset .len-cap{display:block;text-align:center;margin:1px auto 3px}
+  .len-inset svg{height:auto;max-height:140px;min-height:98px}
+  .len-poleface,.len-current{font-size:.81rem;line-height:1.45;text-align:center;margin:0 1px 4px}
+  .len-current{color:#117064;font-weight:700}
+  .len-time{display:flex;align-items:center;justify-content:space-between;gap:5px;margin:6px 0 0;font-size:.78rem;color:var(--len-muted)}
+  .len-track{width:100%;display:block;accent-color:var(--len-teal);cursor:pointer;height:20px;margin:0}
+  .len-scrub{flex:1 1 170px}
+  .len-statusbox{margin-top:9px;padding:9px 12px;background:#eff5f1;border-left:3px solid #0e7970;border-radius:4px 9px 9px 4px;font-size:.88rem}
+  .len-statusbox strong{display:block;color:#105e58;margin-bottom:2px;font-size:.94rem}
+  .len-fieldrows{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:6px 0 10px}
+  .len-fieldrows>div{border:1px solid #d4ded8;border-radius:8px;padding:6px 9px;font-size:.76rem;color:#53616a}
+  .len-fieldrows b{color:var(--len-ink);display:block;font-size:.84rem}
+  .len-small{color:#55636c;font-size:.76rem;line-height:1.5;margin:6px 0 0}
+  @container(max-width:520px){
+    .len-stage{grid-template-columns:1fr}.len-inset{display:grid;grid-template-columns:86px minmax(0,1fr);grid-template-rows:auto auto auto;border-left:none;border-top:1px solid #d9dfd8;gap:0 7px;padding:3px 9px 4px}
+    .len-inset svg{grid-column:1;grid-row:1/4;min-height:0;height:74px}.len-inset .len-cap,.len-poleface,.len-current{text-align:left;margin:1px}
+    .len-inset .len-cap{grid-column:2;align-self:end}.len-poleface,.len-current{grid-column:2}.len-current{align-self:start}
+    .len-side{padding:6px 4px 0}.len-player{gap:6px}.len-controls{gap:6px 9px}
+  }
+  @media(prefers-reduced-motion:reduce){.len-lab *{scroll-behavior:auto}}
+  `;
+  function sample(time) {
+    const start = 0.7, inEnd = 3.7, outStart = 5.6, outEnd = 8.6;
+    let progress, dir;
+    if (time < start) return { d:0, delta:0, motion:'far' };
+    if (time < inEnd) { progress = (time-start)/(inEnd-start); dir = 1; }
+    else if (time < outStart) return { d:1, delta:0, motion:'near' };
+    else if (time < outEnd) { progress = (time-outStart)/(outEnd-outStart); dir = -1; }
+    else return { d:0, delta:0, motion:'far' };
+    const ease = (1-Math.cos(Math.PI*progress))/2;
+    return { d:dir>0?ease:1-ease, delta:dir*Math.sin(Math.PI*progress),motion:dir>0?'in':'out' };
+  }
+  function helix() {
+    let path = '';
+    for (let i=0; i<=270; i++) {
+      const t=i/54, a=2*Math.PI*t;
+      const x=348+20*t-11*Math.sin(a), y=133+37*Math.cos(a);
+      path += (i===0?'M':'L')+x.toFixed(1)+' '+y.toFixed(1)+' ';
+    }
+    return path;
+  }
+  function circleArrow(ccw) {
+    let path='';
+    for (let n=0;n<=60;n++) {
+      const a=(ccw ? 65-290*n/60 : 115+290*n/60)*Math.PI/180;
+      path+=(n?'L':'M')+(85+53*Math.cos(a)).toFixed(2)+' '+(76+53*Math.sin(a)).toFixed(2)+' ';
+    }
+    return path;
+  }
+  window.Labs.lenz = function(host, scene) {
+    const direction=scene==='direction', id='len'+(++instance), duration=9.3;
+    host.innerHTML='';
+    if (!document.getElementById('len-module-css')) {
+      const style=document.createElement('style'); style.id='len-module-css';style.textContent=css;document.head.appendChild(style);
+    }
+    const lab=document.createElement('div');lab.className='len-lab';host.appendChild(lab);
+    const get=name=>lab.querySelector('[data-len="'+name+'"]');
+    const btn=(key,label,attrs='')=>'<button type="button" data-len="'+key+'" '+attrs+'>'+label+'</button>';
+    const ctl=(value,text)=>'<span class="len-controlgroup"><span class="len-ctlname">'+value+'</span>'+text+'</span>';
+    const marker=(name,color)=>'<marker id="'+id+name+'" viewBox="0 0 12 12" refX="9.6" refY="6" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M1 1L11 6L1 11Z" fill="'+color+'"/></marker>';
+    const arrow=(key,color)=>'<path data-len="'+key+'" fill="none" stroke="'+color+'" stroke-width="4" stroke-linecap="round" marker-end="url(#'+id+(color==='#0e7970'?'green':'brown')+')" />';
+    let poles='N',chosen='in',level=0,t=0,running=false,raf=0,last=0,slow=false;
+    const copper=helix();
+    lab.innerHTML=`
+      <div class="len-controls">
+        ${ctl('朝向 coil 的一端',btn('north','N pole','aria-pressed="true"')+btn('south','S pole','aria-pressed="false"'))}
+        ${direction?ctl('磁铁动作',btn('in','靠近','aria-pressed="true"')+btn('near','停住','aria-pressed="false"')+btn('out','远离','aria-pressed="false"')):''}
+      </div>
+      <div class="len-stage">
+        <div class="len-side"><div class="len-cap"><span>侧面观察 · closed circuit</span><em data-len="phaseText"></em></div>
+          <svg viewBox="0 0 550 257" role="img" aria-label="磁铁运动、线圈和接在线圈两端的零位电流表">
+            <defs>${marker('green','#0e7970')}${marker('brown','#a55b30')}
+              <linearGradient id="${id}cu" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#d18b50"/><stop offset=".5" stop-color="#ac5d33"/><stop offset="1" stop-color="#814326"/></linearGradient>
+            </defs>
+            <line x1="32" y1="133" x2="501" y2="133" stroke="#bccbc4" stroke-dasharray="3 7"/>
+            <g data-len="mag">
+              <rect x="0" y="112" width="121" height="42" rx="5" fill="#375e97"/>
+              <path d="M61 112h55q5 0 5 5v32q0 5-5 5H61Z" data-len="nearCol" fill="#b45034"/>
+              <path d="M61 112H5q-5 0-5 5v32q0 5 5 5h56Z" data-len="farCol" fill="#375e97"/>
+              <path d="M5 116h111" stroke="#fff" stroke-opacity=".3" stroke-width="2"/>
+              <g fill="#fff" font-size="23" font-weight="750" text-anchor="middle"><text x="30" y="142" data-len="farPole"></text><text x="92" y="142" data-len="nearPole"></text></g>
+              ${arrow('mArrow','#a55b30')}
+              <text x="61" y="83" data-len="moveTag" fill="#894725" text-anchor="middle" font-size="16" font-weight="650"></text>
+            </g>
+            <path d="M348 170v47h12M448 170v47h-12" stroke="#465966" fill="none" stroke-width="3.4" stroke-linecap="round"/>
+            <path d="${copper}" stroke="#774126" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <path d="${copper}" stroke="url(#${id}cu)" stroke-width="3.7" fill="none" stroke-linecap="round"/>
+            <text x="399" y="77" fill="#4b5c65" text-anchor="middle" font-size="16" font-weight="650">coil</text>
+            <path d="M318 123q8-7 16 0q-8 7-16 0Z" fill="#fff" stroke="#435769" stroke-width="1.6"/><circle cx="326" cy="123" r="2.2" fill="#435769"/>
+            <text x="324" y="99" fill="#435769" text-anchor="middle" font-size="13">近端</text>
+            <g transform="translate(398,217)">
+              <rect x="-38" y="-28" width="76" height="51" rx="7" fill="#f7f5e9" stroke="#4e626b" stroke-width="2.4"/>
+              <path d="M-29 -2Q0 -37 29 -2" fill="none" stroke="#83948e" stroke-width="1.6"/>
+              <g fill="#44566a" font-size="11" text-anchor="middle"><text x="-27" y="10">−</text><text x="0" y="-13">0</text><text x="27" y="10">+</text></g>
+              <g transform="translate(0,12)"><line data-len="needle" x1="0" y1="0" x2="0" y2="-25" stroke="#ad492d" stroke-width="3.1" stroke-linecap="round"/><circle r="3.6" fill="#364952"/></g>
+            </g>
+            <text x="451" y="219" fill="#4b5c65" font-size="14">电流表 G</text>
+            <g data-len="origin"><text x="193" y="28" fill="#55636c" text-anchor="middle" font-size="15">穿过线圈的外磁场</text>${arrow('bArrow','#0e7970')}</g>
+          </svg>
+        </div>
+        <div class="len-inset"><div class="len-cap">从磁铁侧正对 coil 看</div>
+          <svg viewBox="0 0 170 151" role="img" aria-label="线圈近端的磁极和常规电流方向">
+            <circle cx="85" cy="76" r="43" stroke="#855336" stroke-width="5" fill="#fff9eb"/><circle cx="85" cy="76" r="36" stroke="#d49861" stroke-width="3" fill="none"/>
+            <path data-len="loopArrow" stroke="#0e7970" stroke-width="4" fill="none" stroke-linecap="round" marker-end="url(#${id}green)"/>
+            <text x="85" y="88" data-len="faceLetter" fill="#112843" font-weight="750" font-size="36" text-anchor="middle">?</text>
+          </svg>
+          <p class="len-poleface" data-len="faceText"></p><p class="len-current" data-len="currText"></p>
+        </div>
+      </div>
+      <div class="len-fieldrows">
+        <div>磁铁贡献的 magnetic flux<b data-len="flux"></b></div><div>coil 自己产生的 magnetic field<b data-len="induced"></b></div>
+      </div>
+      ${direction?
+        '<div class="len-player">'+btn('reveal','揭晓近端磁极','class="len-main"')+btn('reset','重新判断')+'</div>':
+        '<div class="len-player">'+btn('play','播放实验','class="len-main"')+btn('rewind','从头看')+btn('speed','慢放','aria-pressed="false"')+
+        '<label class="len-scrub"><span class="len-time"><span>拖动看定格</span><span data-len="time"></span></span><input data-len="scrub" class="len-track" type="range" step=".01" min="0" max="'+duration+'" value="0" aria-label="调节实验进度，定格观察"></label></div>'}
+      <div class="len-statusbox"><strong data-len="headline"></strong><span data-len="caption"></span></div>
+      <p class="len-small" data-len="legend"></p>
+    `;
+    const opposite=p=>p==='N'?'S':'N';
+    const dom={};
+    lab.querySelectorAll('[data-len]').forEach(el=>{dom[el.dataset.len]=el});
+    const hide=(el,value)=>el.style.display=value?'none':'';
+    function draw() {
+      const s=direction ? (chosen==='in'?{d:.61,delta:.88,motion:'in'}:chosen==='out'?{d:.61,delta:-.88,motion:'out'}:{d:1,delta:0,motion:'near'}) : sample(t);
+      const inwards=s.motion==='in', moving=inwards||s.motion==='out', n=poles==='N';
+      const face=moving?(inwards?poles:opposite(poles)):'';
+      const showPole=!direction||level>=1, showI=!direction||level>=2;
+      const phase=inwards?'靠近':s.motion==='out'?'远离':s.motion==='near'?'停在近处':'停在远处';
+      dom.phaseText.textContent=(direction?'实验定格 · ':!running&&moving?'定格 · ':'')+phase;
+      dom.mag.setAttribute('transform','translate('+(38+138*s.d).toFixed(1)+' 0)');
+      dom.farPole.textContent=opposite(poles);dom.nearPole.textContent=poles;
+      dom.nearCol.setAttribute('fill',n?'#b45034':'#375e97');dom.farCol.setAttribute('fill',n?'#375e97':'#b45034');
+      dom.moveTag.textContent=moving?(inwards?'向线圈靠近':'向左远离'):'磁铁静止';
+      hide(dom.mArrow,!moving);dom.mArrow.setAttribute('d',inwards?'M33 96H90':'M90 96H33');
+      const width=42+50*s.d, mid=193;
+      dom.bArrow.setAttribute('d','M'+(mid+(n?-1:1)*width/2)+' 45H'+(mid+(n?1:-1)*width/2));
+      dom.flux.textContent=(n?'向右 →':'← 向左')+'，'+(inwards?'正在增强':s.motion==='out'?'正在减弱':'大小不变');
+      const sign=n?1:-1, deflection=(23+26*s.d)*s.delta*sign;
+      dom.needle.setAttribute('transform','rotate('+deflection.toFixed(1)+')');
+      hide(dom.needle,direction&&!showI&&moving);
+      dom.faceLetter.textContent=showPole?(face||'—'):'?';
+      dom.faceLetter.setAttribute('fill',showPole&&face?(face==='N'?'#b45034':'#375e97'):'#34515c');
+      dom.faceText.textContent=showPole?(moving?'近端成为 '+face+' pole':'近端没有感应磁极'):'近端会成为哪一极？';
+      dom.currText.textContent=showI?(moving?(face==='N'?'↺ anticlockwise':'↻ clockwise'):'induced current = 0'):'current 会沿哪个方向？';
+      hide(dom.loopArrow,!showI||!moving);
+      if(showI&&moving) dom.loopArrow.setAttribute('d',circleArrow(face==='N'));
+      const iDir=face==='N'?'← 向左':'向右 →';
+      dom.induced.textContent=!showPole?'先判断 coil 的近端':moving?iDir+'，'+(inwards?'抵消一部分增加':'补上一部分减少'):'为零';
+      dom.north.setAttribute('aria-pressed',String(n));dom.south.setAttribute('aria-pressed',String(!n));
+      if(direction) {
+        ['in','near','out'].forEach(x=>dom[x].setAttribute('aria-pressed',String(x===chosen)));
+        dom.reveal.textContent=level===0?'揭晓近端磁极':level===1?'揭晓 current 方向':'再想一遍';
+        dom.headline.textContent=level===0?'先想磁铁会被推还是被拉。':level===1?'现在用近端磁极判断 current 方向。':'换一个条件，试着自己说出推理。';
+        dom.caption.textContent=level===0?(moving?(inwards?'磁铁正在靠近。要妨碍它靠近，coil 应当推它还是拉它？':'磁铁正在远离。要妨碍它远离，coil 应当推它还是拉它？'):'磁铁和 coil 都停着。穿过 coil 的 magnetic flux 还在改变吗？'):
+          level===1?(moving?(inwards?'靠近时相斥，近端与迎面磁极相同。':'远离时相吸，近端与离开的磁极相反。')+'从磁铁侧正视 coil。想一想，你的右手拇指应该朝向自己，还是朝向屏内？':'外来的 magnetic flux 保持不变，coil 没有感应磁极。'):
+          moving?'右手拇指指向 coil 的 N pole，四指弯曲方向就是 conventional current。从近端看，N 对应 anticlockwise，S 对应 clockwise。':'magnetic flux 没有变化，induced e.m.f. 为零。这个闭合回路中也没有 induced current。';
+        dom.legend.textContent='小眼睛标出你观察的位置。绿色圆箭头沿着 coil，显示从这一端看到的 conventional current。';
+      } else {
+        dom.scrub.value=String(t);dom.time.textContent=t.toFixed(1)+' / '+duration+' s';
+        dom.play.textContent=running?'暂停':t>=duration-.002?'再播一次':t>0?'继续播放':'播放实验';
+        dom.speed.setAttribute('aria-pressed',String(slow));
+        dom.headline.textContent=inwards?'推近时，指针偏向一侧。':s.motion==='out'?'拉远时，指针偏向另一侧。':s.motion==='near'?'看这里：磁铁很近，指针却回到了零。':'磁铁停着，先看指针的零位。';
+        dom.caption.textContent=inwards?'穿过 coil 的外来 magnetic flux 正在增加。闭合回路中有了 induced current，近端成为 '+face+' pole，与磁铁相斥。':
+          s.motion==='out'?'原来方向的 magnetic flux 正在减少。induced current 反向，近端成为 '+face+' pole，与磁铁相吸。':
+          s.motion==='near'?'magnetic field 仍然存在。磁铁和 coil 一起保持静止，穿过 coil 的 magnetic flux 就不再变化，指针回零。':'磁铁周围有 magnetic field。按播放，留意靠近、停住、远离时指针往哪儿偏，什么时候回零。';
+        dom.legend.textContent='G 是中心零位电流表。接线固定后，指针偏转反向，说明 induced current 反向。';
+      }
+    }
+    function frame(now) {
+      if (!running) return;
+      if(last) t=Math.min(duration,t+Math.min(.12,(now-last)/1000)*(slow?.45:1));
+      last=now;if(t>=duration)running=false;draw();
+      if(running)raf=requestAnimationFrame(frame);
+    }
+    function stop(){running=false;last=0;cancelAnimationFrame(raf);}
+    function start(){if(t>=duration-.002)t=0;running=true;last=0;draw();raf=requestAnimationFrame(frame);}
+    function setPole(value){poles=value;level=0;if(!direction){stop();t=0;}draw();}
+    dom.north.onclick=()=>setPole('N');dom.south.onclick=()=>setPole('S');
+    if(direction){
+      ['in','near','out'].forEach(k=>dom[k].onclick=()=>{chosen=k;level=0;draw()});
+      dom.reveal.onclick=()=>{level=(level+1)%3;draw()};dom.reset.onclick=()=>{level=0;draw()};
+    } else {
+      dom.play.onclick=()=>{if(running){stop();draw()}else start()};
+      dom.rewind.onclick=()=>{stop();t=0;start()};
+      dom.speed.onclick=()=>{slow=!slow;draw()};
+      dom.scrub.oninput=()=>{stop();t=Number(dom.scrub.value);draw()};
+    }
+    draw();
+    return function(){stop();lab.remove()};
+  };
+})();
+
+</script>
+<script>
+window.EXERCISES = {
+  wire: [
+    {
+      q: "Magnetic field 从左向右。导线里的 conventional current 朝你流来（⊙）。导线受到的 magnetic force 朝哪边？",
+      options: ["To the right", "Upwards", "Downwards"],
+      answer: 1,
+      feedback: [
+        "向右的是 magnetic field。先把左手食指指向右边，再把中指对准 current。",
+        "对。左手食指向右，中指朝你，拇指正好向上。",
+        "先确认用的是左手，再看 current 的符号。⊙ 是朝你，⊗ 才是远离你。"
+      ],
+      worked: "用 Fleming’s left-hand rule。食指沿 magnetic field 从 N 指向 S，中指沿 conventional current 朝向自己。三指互相垂直，拇指指示的 force 就向上。"
+    },
+    {
+      q: "原来这根 wire 受力向上。先对调 battery terminals，再对调 magnet 的 N、S poles。两步都做完后，force 朝哪边？",
+      options: ["Downwards", "There is no magnetic force.", "Upwards"],
+      answer: 2,
+      feedback: [
+        "向下是第一步的结果。再反转 magnetic field，force 还要反向一次。",
+        "Current 仍在流，magnetic field 也仍在，二者依旧垂直。两次换向不会把力抵消成零。",
+        "对。分别做这两步，force 先向下，再回到向上。"
+      ],
+      worked: "Reverse the current，力从上变下。保持新的 current 再 reverse the field，力从下变回上。英文写成 The force returns to its original direction. "
+    }
+  ],
+  coil: [
+    {
+      q: "迎着 axle 看，coil 左边的 wire 受力向上，右边受力向下，两个力大小相等。Coil 会怎样开始动？",
+      options: ["It turns clockwise.", "It turns anticlockwise.", "It stays at rest."],
+      answer: 0,
+      feedback: [
+        "对。左端上升，右端下降，从题目指定的这一侧看，就是 clockwise。",
+        "Anticlockwise 时左端会下降，右端会上升。把两根手指摆在线圈两侧试试看。",
+        "上下两个力的 resultant force 确实为零，但它们作用在线圈两侧，都产生 clockwise turning effect。"
+      ],
+      worked: "盯住右边那段 wire。它从钟面的 3 点位置往下走，左边同时往上走，所以 coil turns clockwise。"
+    },
+    {
+      q: "Coil 的两条长边恰好在 axle 的左右两侧，力一上一下。只把 number of turns 加倍，每匝的 current、面积、位置和 magnetic field 都保持相同。此刻的 turning effect 怎样变？",
+      options: ["It decreases because the current is shared.", "It increases because the turning effects add together.", "It stays the same because the forces are equal."],
+      answer: 1,
+      feedback: [
+        "同一根 wire 串联绕成几匝，current 依次流过每一匝。题目也明确保持 current 不变。",
+        "对。每一匝都有一对力。各匝的 turning effects 都朝同一方向，因此相加。",
+        "两边的 force 相等只能说明合力为零。多一匝就多一对让 coil 转动的力。"
+      ],
+      worked: "先想一匝，再紧挨着放上一匝完全相同的。第二匝也受到同向的 turning effect，两匝相加，整个 coil 的 turning effect 增强。"
+    }
+  ],
+  switch: [
+    {
+      q: "在 d.c. motor 的一条 wire 上贴 A。开始时 A 在左边，force 向上。转过 half a turn，A 到了右边，split-ring commutator 已经换接一次。A 里的 current 和它受的 force 怎样了？",
+      options: ["Same current direction, downward force", "Reversed current, upward force", "Reversed current, downward force"],
+      answer: 2,
+      feedback: [
+        "Force 向下判断对了。换接后，与正 brush 接触的是另一半环，所以 A 里的 current 也换了方向。",
+        "Current reverses 判断对了。Magnetic field 没变，所以 A 里的 current 反向时，force 也反向。",
+        "对。同一段 A 里的 current 反向，force 也反向。它现在已到右侧，向下仍能维持原来的转向。"
+      ],
+      worked: "从同一侧看，A 在左边向上受力和 A 在右边向下受力，产生的都是 clockwise turning effect。要同时跟着贴纸 A 看它的位置和 force。"
+    },
+    {
+      q: "A simple d.c. motor is already turning. Brushes 经过两块 half-rings 之间的 insulating gaps 时，coil 短暂断电。它怎样越过这里？",
+      options: ["Its inertia carries it past the gap.", "The battery reverses its polarity.", "The insulating gap carries the current."],
+      answer: 0,
+      feedback: [
+        "对。驱动它的 magnetic force 暂时消失，已经在转的 coil 靠 inertia 越过间隙。",
+        "Battery polarity 始终固定。随线圈转动的是 split-ring commutator，两只 brushes 留在原位。",
+        "Insulating gap 会使 current 暂时中断。越过去后 brushes 才重新接上导电的 half-rings。"
+      ],
+      worked: "Brushes 到达间隙，current 暂时为零。Coil 因 inertia 继续转，接上另一对 half-rings 后，current in the coil reverses。"
+    }
+  ],
+  induce: [
+    {
+      q: "直 wire、运动方向和 magnetic field 三者互相垂直。把 wire 拉过磁场，两端没有接成 closed circuit。此时能产生什么？",
+      options: ["An induced e.m.f. and a sustained current", "An induced e.m.f., with no sustained current", "Neither an induced e.m.f. nor a sustained current"],
+      answer: 1,
+      feedback: [
+        "拉动 wire 可以产生 induced e.m.f.；要让 current 持续绕电路一圈，还需要 closed circuit。",
+        "对。Wire 运动时两端产生电压。在 open circuit 里，电荷没有完整通路可供持续流动。",
+        "Open circuit 能阻止持续的 current。Wire 横穿 magnetic field 时，两端依然能出现 induced e.m.f.。"
+      ],
+      worked: "先问 wire 有没有 cut magnetic field lines，有，所以有 induced e.m.f.。再问有没有 closed circuit，这里没有，所以没有 sustained current。"
+    },
+    {
+      q: "A straight wire moves in a uniform magnetic field. 哪一种运动会使这根 wire 两端的 induced e.m.f. 为零？",
+      options: ["Moving parallel to the magnetic field", "Moving faster along a path that produces an e.m.f.", "Reversing along a path that produces an e.m.f."],
+      answer: 0,
+      feedback: [
+        "对。Velocity 与 magnetic field 平行，这根 wire 没有横向切过 field lines。",
+        "原来的路径已能产生 induced e.m.f.，沿它走得更快会使 e.m.f. 更大。",
+        "沿原路反向会反转 e.m.f. 的 polarity。同样快地运动时，大小仍和原来相同。"
+      ],
+      worked: "找出 motion 与 field 的夹角。Moving parallel to the magnetic field 时没有横向切割，induced e.m.f. 为零。"
+    }
+  ],
+  magnet: [
+    {
+      q: "Coil 接着 centre-zero galvanometer。N pole 向 coil 靠近时，needle 向右偏。现在把 magnet 停在线圈口，等 needle 稳定，它停在哪里？",
+      options: ["To the right of zero", "To the left of zero", "At zero"],
+      answer: 2,
+      feedback: [
+        "Magnet 的确离得很近，magnetic field 也还在。停住后，穿过 coil 的 magnetic flux 已经不再变化。",
+        "向左偏需要一个相反的变化。停住会让变化结束，把 magnet 拉远才会产生相反的变化。",
+        "对。Magnet 和 coil 都静止后，即使磁场很强，galvanometer 也会回到零。"
+      ],
+      worked: "推近时，magnetic flux through the coil 在变化，galvanometer 有读数。停住后，flux 恒定，induced current 消失，needle 回到中央。"
+    },
+    {
+      q: "接线不变。Pushing the N pole towards the coil makes the needle deflect right. 现在把同一个 N pole 沿原路拉远。它正在运动时，needle 怎样偏？",
+      options: ["It still deflects right.", "It deflects left.", "It stays at zero."],
+      answer: 1,
+      feedback: [
+        "N pole 没换，但 motion 反了。Magnetic flux 从增加变成减少，induced current 的方向也会反过来。",
+        "对。题目给了右偏作参照。只 reverse the motion，needle 便向另一侧偏。",
+        "Magnet 正在退开，magnetic flux 穿过 coil 的大小在变，所以 closed circuit 里会有 induced current。"
+      ],
+      worked: "推近时 external flux 增强，拉远时同方向的 external flux 减弱。变化趋势相反，induced current reverses，所以 needle 从右偏变为左偏。"
+    }
+  ],
+  direction: [
+    {
+      q: "A north pole is pulled away from a closed coil. 要阻碍这次变化，靠近 magnet 的那一面（near face）成为什么极？它对 magnet 有什么作用？",
+      options: ["North; it repels the magnet.", "South; it attracts the magnet.", "South; it repels the magnet."],
+      answer: 1,
+      feedback: [
+        "如果 near face 是 N，两 N 会相斥，反而会帮助正在远离的 magnet 离开。",
+        "对。Magnet 正在退开，attraction 把它往回拉。Near face 成为与 N 异名的 S。",
+        "你找对了 south pole。Near face 为 S 时会吸引对面的 N，英文用 attracts。"
+      ],
+      worked: "N pole 退开时，external magnetic flux 正在减弱。Induced current 产生同向磁场来阻碍减弱，near face 成为 S，吸引远离的 N。"
+    },
+    {
+      q: "A south pole approaches a closed coil. Viewed from the magnet, is the conventional induced current clockwise or anticlockwise?",
+      options: ["Clockwise", "Anticlockwise", "It depends on how the meter is connected."],
+      answer: 0,
+      feedback: [
+        "对。Near face 要成为 S，排斥逼近的 S。从这面看，current 是 clockwise。",
+        "Anticlockwise current 会让你看见的这一面成为 N，吸引正在靠近的 S。再检查是哪一面朝着观察者。",
+        "Meter 的接线影响 needle 向哪边偏。磁极、运动和观察方向已经足够确定 coil 里的 current 方向。"
+      ],
+      worked: "先由 approaching S 确定 near face is south。用 right-hand grip rule，大拇指从 near face 朝 coil 里面指，弯曲四指从 magnet 这一侧看就是 clockwise。"
+    }
+  ],
+  rotate: [
+    {
+      q: "An a.c. generator turns at constant speed in a uniform magnetic field. Each end of the coil has its own slip ring. 此刻 P relative to Q 是 +2 V，再转 half a turn 后是多少？",
+      options: ["+2 V", "0 V", "−2 V"],
+      answer: 2,
+      feedback: [
+        "盯住同一段 wire。半圈后，它切过磁场的方向反了，而每个 slip ring 仍然连着它原来的那一端。",
+        "转动期间会经过 zero crossing，但从 +2 V 的位置再转整整半圈，大小又回到 2 V，polarity 相反。",
+        "对。两段 wire 的运动方向都反了。Slip rings 保持原来的连接，P relative to Q 变为负值。"
+      ],
+      worked: "半圈前后比较同一段 wire，它的 velocity 反向、速率相同。Each brush stays in contact with its own slip ring，于是端子电压大小相等、极性相反。"
+    },
+    {
+      q: "The plane of a rotating coil is perpendicular to the magnetic field. 两条有效边这一刻都沿 field lines 运动。Why is the induced e.m.f. zero at this instant?",
+      options: ["There is no magnetic field at this position.", "The sides are moving parallel to the field lines.", "The slip rings lose contact with the brushes."],
+      answer: 1,
+      feedback: [
+        "Magnetic field 仍在，coil 也还在转。关键是这一刻 wire 的 velocity 与 field 的夹角。",
+        "对。有效边此刻沿 field lines 运动，横向切割速率为零。",
+        "完整 slip rings 始终接触各自的 brushes。Zero crossing 来自 coil 的运动方向。"
+      ],
+      worked: "先区分 the plane of the coil 和 the motion of its sides。线圈平面与 field 垂直的这一刻，有效边却沿 field 走，所以此刻没有 cut field lines，induced e.m.f. 为零。"
+    }
+  ],
+  graph: [
+    {
+      q: "An ideal a.c. generator has a period of 0.40 s and a peak e.m.f. of 3 V. The speed of rotation doubles. Other conditions stay the same. What are the new period and peak e.m.f.?",
+      options: ["0.20 s and 6 V", "0.20 s and 3 V", "0.40 s and 6 V"],
+      answer: 0,
+      feedback: [
+        "对。每圈用时减半，同一位置的切割速率也加倍，因此 period 减半、peak e.m.f. 加倍。",
+        "Period 对了。同一位置的 wire 现在运动更快，所以 peak e.m.f. 也会上升。",
+        "Peak e.m.f. 对了。Speed of rotation 加倍，每圈用时也要从 0.40 s 减到 0.20 s。"
+      ],
+      worked: "每秒圈数加倍，一圈只需原来一半时间，所以 period = 0.20 s。同一角度切割 magnetic field lines 的速度加倍，所以 peak e.m.f. = 6 V。"
+    },
+    {
+      q: "Two e.m.f.–time graphs share the same time axis. The second has twice the peak e.m.f. but the same time between successive positive peaks. Which single change fits?",
+      options: ["Double the speed of rotation.", "Halve the speed of rotation.", "Double the number of turns, keeping the speed the same."],
+      answer: 2,
+      feedback: [
+        "转快会让 peak 升高，也会让两个正峰的时间间隔减半，与图中 period 不变不符。",
+        "转慢会让 successive positive peaks 离得更远，peak e.m.f. 也会降低。",
+        "对。每一匝的 induced e.m.f. 相加，所以 peak 加倍。Speed 不变，因此 period 不变。"
+      ],
+      worked: "先横着看：相邻 positive peaks 间距相同，period 没变。再竖着看：peak e.m.f. 加倍。选项中，double the number of turns 同时符合这两个特征。"
+    }
+  ],
+  exam: [
+    {
+      q: "Successive positive peaks on an e.m.f.–time graph occur at 0.010 s and 0.050 s. Calculate the frequency of the output.",
+      options: ["12.5 Hz", "25 Hz", "50 Hz"],
+      answer: 1,
+      feedback: [
+        "12.5 Hz 对应 0.080 s。Successive positive peaks 之间已经是一个完整 period，不用再乘二。",
+        "对。先相减得到 period = 0.040 s，再取倒数得到 frequency = 25 Hz。",
+        "50 Hz 对应 0.020 s，是这道题的半个 period。这里给的是相邻的两个正峰。"
+      ],
+      worked: "T = 0.050 − 0.010 = 0.040 s。Frequency 表示每秒周期数，所以 f = 1/T = 25 Hz。"
+    },
+    {
+      q: "Pushing a north pole towards a closed coil makes the galvanometer deflect right. A south pole is now pulled away. The connections stay the same. Which way does the needle deflect?",
+      options: ["Left", "It stays at zero.", "Right"],
+      answer: 2,
+      feedback: [
+        "单独换 pole 或单独换 motion 都会让 needle 改为左偏，这一次两个条件一起换了。",
+        "Magnet 仍在运动，magnetic flux through the coil 仍在变化。Galvanometer 会有偏转。",
+        "对。第一次 near face 是 N，以排斥靠近的 N。第二次 near face 也是 N，以吸引远离的 S。"
+      ],
+      worked: "N approaches → near face is N；S moves away → near face is N。两次从同一面看，induced current 方向相同。Connections 不变，因此 needle 两次都向右偏。"
+    },
+    {
+      q: "Explain how a split-ring commutator keeps a simple d.c. motor turning in the same direction. Which answer explains both steps?",
+      options: [
+        "It reverses the current in the coil every half-turn. The forces reverse as the sides exchange positions, keeping the turning effect in the same direction.",
+        "It reverses the battery polarity every half-turn. The current in each side of the coil then continues in its original direction.",
+        "It keeps each brush on the same half-ring. The current and the force on each side of the coil then keep their original directions."
+      ],
+      answer: 0,
+      feedback: [
+        "对。先说 current in the coil 何时反向，再把 force reverses 和两条边的位置互换连起来。",
+        "Battery polarity 固定。改变的是 coil 两端与固定 brushes 的连接。",
+        "这是把 slip rings 的接触方式搬到了 motor 上。在 split-ring commutator 上，每只 brush 会换接另一块 half-ring。"
+      ],
+      worked: "第一步写 the current in the coil reverses every half-turn。第二步写 forces reverse as the sides exchange positions，因此 turning effect stays in the same direction。"
+    },
+    {
+      q: "An oscilloscope measures the output of an a.c. generator rotating steadily in a uniform field. The output current is negligible. The e.m.f. starts at zero and rises. What does the screen show during one rotation?",
+      options: ["Zero throughout the rotation", "Zero → positive peak → zero → negative peak → zero", "Zero → positive peak → zero → positive peak → zero"],
+      answer: 1,
+      feedback: [
+        "Oscilloscope 记录两端的 voltage。即使 output current 很小，转动的 coil 仍可产生 induced e.m.f.。",
+        "对。One rotation 对应 one cycle。相隔半圈的两个 peaks 大小相等、polarity 相反。",
+        "这是 a.c. generator。固定端子的 polarity 每半圈反向，所以第二个 peak 应在零线下方。"
+      ],
+      worked: "沿 e.m.f.–time graph 走一圈。Quarter-turn 到 positive peak，half-turn 回零，three-quarter turn 到 negative peak，one complete turn 再回零。"
+    }
+  ]
+};
+
+</script>
+<script>
+const units = [
+  {
+    id:'wire', module:'motor', part:0, minutes:3, short:'一根导线受的力', en:'The motor effect',
+    title:'把电池反接，导线往哪边动？',
+    lead:'先看 DC motor 的一小部分。一根导线放在两个磁极之间的 magnetic field 里。接通电池，current 就流过导线。图中的小圆是导线正对你的端面。',
+    task:'磁铁保持不动。先猜导线受力的方向，再把电池反接，检查那支力的箭头。',
+    example:'看到 ⊗ 和 ⊙，左手怎么摆？',
+    guide:'⊗ 表示 conventional current 流入纸面，⊙ 表示它流出纸面、朝向你。把左手的食指、中指和拇指互相垂直。食指沿 magnetic field 从 N 指向 S，中指沿 current，拇指就指出导线受力的方向。',
+    demo:'起点处，magnetic field 朝右，current 流入纸面。把左手摆好，拇指朝下。反接电池后，中指改成朝向你，食指仍朝右，拇指就朝上。'
+  },
+  {
+    id:'coil', module:'motor', part:0, minutes:4, short:'两股力怎样让 coil 转动', en:'Turning a coil',
+    title:'两边受力相反，为什么 coil 还会转？',
+    lead:'把导线弯成一个长方形，就得到一匝 coil。Current 从一条长边进去，沿另一条长边回来。沿转轴看，两条长边会缩成两个点，标作 A 和 B。',
+    task:'想象左侧往下推、右侧往上推。先用手指比出转向，再从起点放开 coil，看它最初往哪边转。',
+    example:'两股力大小相同、方向相反，会抵消吗？',
+    guide:'两股力的合力为零，coil 的中心不会因此向上或向下加速。左边的力向下，右边的力向上。因为作用在转轴的不同侧，两股力都使 coil 逆时针转。这就是 turning effect。',
+    demo:'这次两条长边里的 current 各自保持原方向。A 从左侧越过最低点到了右侧，受力仍向下。现在这股力使 coil 顺时针转，已经在逆时针转动的 coil 会逐渐减速。'
+  },
+  {
+    id:'switch', module:'motor', part:0, minutes:6, short:'半圈后，哪一处反向？', en:'The split-ring commutator',
+    title:'电池没反接，A 中的 current 为什么反向？',
+    lead:'给 A 的线端接上橙色半环，另一线端接上蓝色半环。两个半环彼此绝缘，合起来叫 split-ring commutator，会跟着 coil 一起转。接电池的两个 brush 固定在支架上。',
+    task:'盯住接电池正极的 brush。先猜它过缝后会接哪一个半环，再依次查看 85°、90°、95°。',
+    example:'反向的是电池，还是 coil 中的 current？',
+    guide:'沿着正极导线往前找。过缝前，正极 brush 接 A 的半环。过缝后，同一只 brush 接 B 的半环。于是 current 改从 coil 的另一端进入。',
+    demo:'比较 0° 和 180°。A 从左侧转到右侧，current 从流入纸面变为流出纸面，力也由向下变为向上。A 对转轴的 turning effect 仍是逆时针。跨过绝缘缝的短暂瞬间，转动中的 coil 靠惯性继续前进。'
+  },
+  {
+    id:'induce', module:'generator', part:1, minutes:4, short:'不用电池，让导线动', en:'Electromagnetic induction',
+    title:'外电路断开，导线两端还有电压吗？',
+    lead:'刚才是接电池，让导线受力。现在把电池拿掉，用手让导线横切 magnetic field。同时观察导线两端的电压和外电路中的 current。',
+    task:'保持外电路断开。先猜哪个读数会变化，再让导线横切 magnetic field 一次，留意它正在动的那一刻。',
+    example:'Open circuit 时，为什么只剩一个读数？',
+    guide:'导线横切 magnetic field，两端产生 induced e.m.f.，单位是伏特（V）。外电路断开时可以测到电压，但没有完整路径让 current 持续流过。',
+    demo:'同样横切一次，open circuit 时导线两端有电压，外电路 current 为零。闭合开关后再横切，两个读数都会变化。若改为沿 magnetic field 移动，这根直导线两端的 induced e.m.f. 为零。'
+  },
+  {
+    id:'magnet', module:'lenz', part:1, minutes:5, short:'推近、停住、拉远', en:'A magnet and a coil',
+    title:'磁铁停得那么近，指针为什么回到零？',
+    lead:'把 coil 和零刻度在中间的电流表接成闭合回路。保持 N 极朝着 coil，用同一块磁铁先靠近、再停住、最后拉远。留意指针是向左偏、向右偏，还是停在零。',
+    task:'先猜磁铁停在最近处时，指针会不会继续偏。按播放，等到磁铁在近处停住，看表的中心零位。',
+    example:'穿过 coil 的 magnetic flux 到底哪里变了？',
+    guide:'Magnetic flux 描述穿过 coil 所围面积的磁场，要看磁场中垂直于这个面的分量。本实验中，coil 的面积和方向固定。推近磁铁时，穿过它的磁场变强，magnetic flux 就增加。',
+    demo:'推近时，指针偏向一侧。停在近处，磁场仍然很强，但 magnetic flux 保持不变，指针回到零。拉远时，原方向的 magnetic flux 减少，指针向另一侧偏，说明 induced current 反向。'
+  },
+  {
+    id:'direction', module:'lenz', part:1, minutes:5, short:'从磁极判断 current', en:'Lenz’s law',
+    title:'把 N 极拉远，coil 的近端会成为哪一极？',
+    lead:'用 Lenz’s law 做方向题，先找出引起感应的变化。Induced current 产生的磁场会阻碍这次 magnetic flux 的变化。在这套磁铁实验中，推近时两者相斥，拉远时两者相吸。',
+    task:'选 N 极远离。先猜 coil 面向磁铁的那一端是 N 还是 S，再揭晓。接下来判断顺逆时针时，继续从磁铁这一侧看。',
+    example:'原来的磁场和感应磁场可以同向吗？',
+    guide:'可以。拉远 N 极，原方向的 magnetic flux 正在减少。Coil 产生同向的磁场，会补上这次减少的一部分。近端成为 S 极，会吸引正在离开的 N 极。',
+    demo:'从磁铁侧看，coil 的近端为 S，远端为 N。用右手握住 coil，拇指沿轴指向远处的 N 极。其余四指弯曲的方向是顺时针，这就是 induced current 的方向。从另一侧看，顺逆时针会对调。'
+  },
+  {
+    id:'rotate', module:'generator', part:2, minutes:5, short:'跟同一条边转一圈', en:'The AC generator',
+    title:'转轴始终朝同一方向转，电压怎么会反向？',
+    lead:'在这台 AC generator 中，外力带着 coil 转动。两个线端各接一个完整的 slip ring，每个 ring 始终与同一只固定的 brush 接触。跟住同一条长边 A，看它向哪边切过 magnetic field。',
+    task:'在 90° 看清 A 往哪边运动。先猜 270° 时它的运动方向和电压正负，再切到 270° 检查。',
+    example:'一圈中，什么时候电压为零？',
+    guide:'本图把 coil 平面垂直于 magnetic field 的位置定为 0°。这时 A 沿磁场线运动，电压为零。90° 时 A 垂直切过磁场，按图中接线得到正 peak。180° 时 A 又沿磁场线运动，电压再次为零。',
+    demo:'270° 时，A 垂直切过磁场的方向与 90° 相反，电压达到负 peak。两个 slip ring 各自仍接原来的线端。负号表示两端极性反了。若外电路接上电阻并闭合，current 也随之反向。'
+  },
+  {
+    id:'graph', module:'generator', part:2, minutes:6, short:'从波形读 period', en:'Reading the e.m.f. graph',
+    title:'转快一倍，图线的高度和间隔怎么变？',
+    lead:'这张图的横轴是时间，纵轴是 induced e.m.f.。先看波峰离零线多高，再看相邻两个正峰隔了多久。两个正峰间隔的时间就是一个 period。',
+    task:'先猜转速加倍会改变波峰的高度、间隔，还是两者都会改变。选转速 ×2，把实线和原设定的虚线放在同一个时间窗里比较。',
+    example:'怎样从同一张图读出 frequency？',
+    guide:'从正峰到下一个正峰是一个 period，从正峰到紧接着的负峰只有半个 period。Frequency 是每秒完成的周期数。用 f = 1/T 计算，T 以秒为单位。',
+    demo:'若相邻两个正峰相隔 0.20 s，则 f = 1 ÷ 0.20 = 5 Hz。只把 coil 的匝数加倍，峰值变大，两个正峰仍隔 0.20 s。把转速加倍，峰值也变大，但间隔减到 0.10 s。'
+  },
+  {
+    id:'exam', part:3, minutes:7, short:'四道综合题', en:'Exam practice',
+    title:'换一张图，你还能独立判断吗？',
+    lead:'这里有四道原创 IGCSE 风格题。每题先看图或题干，用一句话预测答案，再点选项。遇到英文解释题，可以先写自己的两句话，再看示例里哪一句说明了原因。'
+  }
+];
+const chapters = [
+  {name:'DC motor', english:'DC motor'},
+  {name:'Induction 与 Lenz’s law', english:'Induction & Lenz’s law'},
+  {name:'AC generator', english:'AC generator'},
+  {name:'独立练习', english:'Check your understanding'}
+];
+const references = [
+  ['Cognito · How the Electric Motor Works','初中学段英文动画。1:02 看两侧受力，1:34 看固定接线遇到的问题，2:26 再引入分裂环。','https://www.youtube.com/watch?v=evWpDrRAyCc&t=62s'],
+  ['梁老师物理 · 电动机中的换向器','中文初中讲解。对应第 3 节，复看时跟住一块半环和一只固定电刷。','https://www.bilibili.com/video/BV1XX4y1P7cT/'],
+  ['Cognito · Generator Effect / Electromagnetic Induction','0:21 从一根导线开始，1:21 接成回路，2:08 看没有感应的情况，3:59 换成磁铁和线圈。','https://www.youtube.com/watch?v=pkzY7QfTowM&t=21s'],
+  ['Physics with MAC · Lenz’s Law & Induced Current','IGCSE 教师演示，乌尔都语。1:00 推入磁铁，2:30 改为拉走，4:00 联系能量。','https://www.youtube.com/watch?v=TUpAUfm-7io&t=60s'],
+  ['林老师 · 楞次定律，“增反减同”','中文高中演示。完成第 6 节后，可回看磁铁运动、线圈磁极和电流之间的关系。','https://www.bilibili.com/video/BV1KZ4y1A7zt/'],
+  ['Oak National Academy · Electric generators','英文课堂视频附逐字稿。先移动单根导线，再追踪线圈的两条边；交流发电机部分解释固定电刷与滑环。','https://www.thenational.academy/pupils/programmes/physics-secondary-year-11-higher-edexcel/units/electromagnetism/lessons/electric-generators/video'],
+  ['Cambridge IGCSE Physics 0625 · 2026–2028','核对范围用。印刷页 32–33，4.5.1、4.5.2、4.5.4、4.5.5；感应方向与交流发电机曲线属于 Supplement。','https://www.cambridgeinternational.org/Images/697209-2026-2028-syllabus.pdf#page=32']
+];
+
+</script>
+<script>
+window.EMVOCAB = [
+  {id:'current', en:'current', zh:'电流', aliases:['electric current','电流强度','电流'], note:'电荷定向流动形成电流。电路中的箭头通常表示约定电流方向。', chapter:'base'},
+  {id:'conventional-current', en:'conventional current', zh:'约定电流', aliases:['conventional current direction','direction of conventional current','传统电流','常规电流','规定的电流方向'], note:'方向按正电荷流动的方向规定。在金属导线里，自由电子的漂移方向与它相反。', chapter:'base'},
+  {id:'direct-current', en:'direct current', zh:'直流电', aliases:['DC','d.c.','d.c','直流','直流电流'], note:'电流始终沿同一方向流动，大小可以改变。', chapter:'base'},
+  {id:'alternating-current', en:'alternating current', zh:'交流电', aliases:['AC','a.c.','a.c','交流','交变电流'], note:'电流方向反复改变。只知道大小在变化，还不能判断它是交流。', chapter:'base'},
+  {id:'potential-difference', en:'potential difference', zh:'电势差（电压）', aliases:['voltage','p.d.','pd','电压','电势差'], note:'读电压要指定两个端点。若 X 相对 Y 的读数为负，说明 X 的电势比 Y 低。单位是伏特（V）。', chapter:'base'},
+  {id:'electromotive-force', en:'electromotive force', zh:'电动势', aliases:['electro-motive force','emf','e.m.f.','e.m.f','electromotive forces'], note:'电源给单位电荷提供的能量，单位是伏特（V）。电池有电动势，发电机也可因电磁感应产生电动势。', chapter:'base'},
+  {id:'battery', en:'battery', zh:'电池（组）', aliases:['batteries','电池','电池组'], note:'电池可以在两个接线端之间维持电压。在本课的直流电动机中，电池给线圈供电。', chapter:'base', simple:true},
+  {id:'polarity', en:'polarity', zh:'极性', aliases:['polarities','reversed polarity','reverse polarity','电压极性','磁极极性'], note:'说电压时，看哪端为正、哪端为负。说线圈的磁极时，看哪端为 N、哪端为 S。', chapter:'base'},
+  {id:'voltmeter', en:'voltmeter', zh:'电压表', aliases:['voltmeters','voltage meter','voltage meters','伏特表'], note:'把电压表接在要比较的两个端点之间。表的正接线端电势较高时，读数为正。', chapter:'base'},
+  {id:'ammeter', en:'ammeter', zh:'电流表', aliases:['ammeters','ampere meter','安培表'], note:'串联在待测支路中，测量通过该支路的电流。读数的单位是安培（A）。', chapter:'base'},
+  {id:'wire', en:'wire', zh:'导线', aliases:['wires','piece of wire','金属线','电线'], note:'本课的导线用来传导电流。线圈是把导线绕成一圈或多圈得到的。', chapter:'base', simple:true},
+  {id:'conductor', en:'conductor', zh:'导体', aliases:['conductors','conducting wire','conducting material','导电体','导电材料'], note:'电荷可以在其中移动。题目中的 a straight conductor 通常画成一段直金属导线。', chapter:'base'},
+  {id:'coil', en:'coil', zh:'线圈', aliases:['coils','coil of wire','wire coil','导线线圈'], note:'导线绕成的一圈或多圈。图上画成矩形的线圈也能工作。', chapter:'base'},
+  {id:'loop', en:'loop', zh:'环形导线或一匝', aliases:['loops','loop of wire','wire loop','single loop','conducting loop','导线环','一圈导线'], note:'a loop of wire 是绕成一圈的导线。图中若有接线端，还要看外部接线才能判断电路是否闭合。', chapter:'base'},
+  {id:'turn', en:'turn', zh:'一匝。转动', aliases:['turns','number of turns','turn of wire','匝','匝数','绕组匝数'], note:'a coil of 20 turns 表示线圈绕了 20 匝。the coil turns 在句中表示“线圈转动”。', chapter:'base'},
+  {id:'magnetic-field', en:'magnetic field', zh:'磁场', aliases:['magnetic fields','field'], note:'在磁体之间的空隙中，画出的箭头表示磁场方向。强度和方向是两个不同的量。', chapter:'base'},
+  {id:'field-line', en:'field line', zh:'磁场线（磁感线）', aliases:['field lines','magnetic field lines','magnetic field line','磁场线','磁感线'], note:'画线表示磁场的方向和分布。线上的箭头给出方向。图中导线运动的方向要另找箭头。', chapter:'base'},
+  {id:'magnetic-pole', en:'magnetic pole', zh:'磁极', aliases:['poles','pole','north pole','south pole','N pole','S pole','北极','南极','N极','S极'], note:'N 是北极，S 是南极。在磁体外部磁场线由 N 指向 S。', chapter:'base'},
+  {id:'uniform-field', en:'uniform magnetic field', zh:'匀强磁场', aliases:['uniform field','均匀磁场'], note:'区域内各处的磁场大小和方向都相同。示意图用平行、等间距、同向的磁感线来画。', chapter:'base'},
+  {id:'uniform', en:'uniform', zh:'均匀的（各处相同的）', aliases:['uniformly','均匀','均匀的'], note:'读到 uniform 时，找它在修饰什么。uniform field 说的是场在各处相同，uniform speed 则说运动速率恒定。', chapter:'base'},
+  {id:'closed-circuit', en:'closed circuit', zh:'闭合电路', aliases:['complete circuit','closed loop','complete the circuit','switch closed','闭路','完整回路','闭合回路'], note:'导电路径首尾接通。若有电池或感应电动势提供驱动，电路里就能形成电流。', chapter:'base'},
+  {id:'open-circuit', en:'open circuit', zh:'断开的电路', aliases:['incomplete circuit','broken circuit','switch open','断路','开路','电路断开'], note:'导电路径在某处断开，外电路电流为零。正在切割磁感线的导线两端仍可能有电压。', chapter:'base'},
+  {id:'force', en:'force', zh:'力', aliases:['forces','magnetic force','magnetic forces','受力','磁场力','磁力'], note:'受力箭头表示力的方向。在电动机题中，两条线圈边受到的力要分别画。', chapter:'base', simple:true},
+  {id:'parallel', en:'parallel', zh:'平行', aliases:['parallel to','along the field lines','parallel to the field','沿着磁场线','与磁场平行'], note:'导线可以与磁场线平行，运动方向也可以与磁场线平行。先看题目在说哪一个方向。', chapter:'base'},
+  {id:'perpendicular', en:'perpendicular', zh:'垂直', aliases:['perpendicular to','at right angles','at right angles to','90 degrees to','成直角','与磁场垂直'], note:'两方向夹角为 90°。读图时要说明谁与谁垂直，例如“导线的运动方向与磁场垂直”。', chapter:'base'},
+  {id:'clockwise', en:'clockwise', zh:'顺时针', aliases:['CW','clockwise rotation','顺时针方向'], note:'从题目指定的一侧看，转动方向与钟表指针相同。换到对面看，同一转动的视觉方向会反过来。', chapter:'base', simple:true},
+  {id:'anticlockwise', en:'anticlockwise', zh:'逆时针', aliases:['anti-clockwise','counterclockwise','counter-clockwise','CCW','逆时针方向'], note:'从指定一侧看，转动方向与钟表指针相反。用线圈近端判磁极时，观察方向尤其重要。', chapter:'base'},
+  {id:'into-page', en:'into the page', zh:'垂直进入纸面', aliases:['into the paper','into the plane of the page','away from the observer','入纸面','进纸面','叉号'], note:'通常用 × 表示箭头远离你。到底是电流、磁场还是运动进入纸面，要看图例。', chapter:'base'},
+  {id:'out-page', en:'out of the page', zh:'垂直穿出纸面', aliases:['out of the paper','out of the plane of the page','towards the observer','出纸面','朝向你','点号'], note:'通常用 ⊙ 或点表示箭头朝向你。图例会说明这个方向属于哪个物理量。', chapter:'base'},
+  {id:'motor', en:'motor', zh:'电动机', aliases:['electric motor','DC motor','d.c. motor','direct-current motor','马达','直流电动机','直流马达'], note:'接入电源后，磁场对通电线圈施力，产生转动。题目中能量从电能转化为机械能。', chapter:'motor', simple:true},
+  {id:'motor-effect', en:'motor effect', zh:'电动机效应', aliases:['motor force','force on a current-carrying conductor','通电导体在磁场中受力','电动机作用'], note:'通电导线处在外磁场中，且电流方向有垂直于磁场的分量时，导线会受到磁力。', chapter:'motor'},
+  {id:'current-carrying', en:'current-carrying wire', zh:'通电导线', aliases:['current carrying wire','current-carrying conductor','current carrying conductor','current-carrying','载流导线','载流导体'], note:'current-carrying 表示导线中已经有电流。在电动机题里从这股已知电流出发，判断受力。', chapter:'motor'},
+  {id:'left-hand-rule', en:"Fleming's left-hand rule", zh:'弗莱明左手定则', aliases:['Fleming’s left-hand rule',"Fleming's left hand rule",'Flemings left hand rule','left-hand rule','left hand rule','左手定则','弗莱明左手规则'], note:'左手三指互相垂直。食指指磁场，中指指约定电流，拇指给出通电导线的受力方向。', chapter:'motor'},
+  {id:'turning-effect', en:'turning effect', zh:'转动效应（力矩）', aliases:['torque','moment of a force','turning moment','力矩','转矩'], note:'线圈两侧的力可以总和为零，却使线圈沿同一个方向转动。受力位置相对于转轴的位置也重要。', chapter:'motor'},
+  {id:'axis', en:'axis of rotation', zh:'转轴', aliases:['rotation axis','axis','axle','转动轴','旋转轴','轮轴'], note:'线圈绕这条直线转。轴的两端决定了“从哪一端看”这一观察方向。', chapter:'motor'},
+  {id:'split-ring', en:'split-ring commutator', zh:'分裂环换向器', aliases:['split ring commutator','split-ring','split ring','commutator','split rings','分裂环','换向器','分裂环式换向器','对开环'], note:'两片彼此绝缘的金属半环分别接线圈两端。它随线圈转动，每半圈交换线圈两端与固定电刷的接触。', chapter:'motor'},
+  {id:'brushes', en:'brushes', zh:'电刷', aliases:['brush','carbon brush','carbon brushes','stationary brushes','碳刷','固定电刷'], note:'与旋转金属环滑动接触的导电部件。在本课的电动机中它们接电源，在发电机中它们接外电路。', chapter:'motor'},
+  {id:'half-turn', en:'half a turn', zh:'半圈（180°）', aliases:['half turn','half-turn','half a revolution','every half-turn','every half turn','each half turn','每半圈','半圈','半周'], note:'在本课的一对磁极模型中，同一条线圈边转半圈后来到转轴另一侧。', chapter:'motor'},
+  {id:'inertia', en:'inertia', zh:'惯性', aliases:['momentum carries it past','continues due to inertia','因惯性继续转动'], note:'已经转起来的线圈即使在某一瞬间力矩为零，也能继续转过这个位置。', chapter:'motor'},
+  {id:'induction', en:'electromagnetic induction', zh:'电磁感应', aliases:['induction','electro-magnetic induction','感应现象','电磁感应现象'], note:'穿过线圈的磁通量发生变化时，线圈中产生感应电动势。闭合时，它可驱动感应电流。', chapter:'induction'},
+  {id:'induced-emf', en:'induced e.m.f.', zh:'感应电动势', aliases:['induced emf','induced e.m.f','induced EMF','induced electromotive force','induced electro-motive force','induced voltage','induced potential difference','感应电压'], note:'这里指由电磁感应产生、能够驱动电流的电压，单位是伏特。即使线圈两端开路，也能有感应电动势。', chapter:'induction'},
+  {id:'galvanometer', en:'galvanometer', zh:'灵敏电流计', aliases:['galvanometers','centre-zero galvanometer','center-zero galvanometer','检流计','灵敏电流表'], note:'可检测微小电流。本课用中央为零的表，指针向两侧偏转分别代表相反的电流方向。', chapter:'induction'},
+  {id:'deflect', en:'deflect', zh:'偏转', aliases:['deflects','deflected','deflecting','deflection','deflections','偏转量'], note:'The needle deflects to the left 表示表针向左偏。greater deflection 表示指针偏离零位的幅度更大。', chapter:'induction'},
+  {id:'needle', en:'needle', zh:'指针', aliases:['needles','pointer','meter needle','galvanometer needle','表针'], note:'在电表题里是表盘上的指针。例如 the needle returns to zero 表示表针回到零刻度。', chapter:'induction'},
+  {id:'induced-current', en:'induced current', zh:'感应电流', aliases:['induced electric current','current is induced','an induced current flows','感生电流'], note:'感应电动势在闭合导电路径中驱动的电流。把路径断开，外电路中的感应电流就为零。', chapter:'induction'},
+  {id:'magnetic-flux', en:'magnetic flux', zh:'磁通量', aliases:['flux','flux through the coil','magnetic flux through the coil','磁通','穿过线圈的磁通量'], note:'描述穿过线圈面积的磁场。磁场强弱、线圈面积或它相对磁场的朝向改变，都可能改变磁通量。', chapter:'induction'},
+  {id:'flux-change', en:'change in magnetic flux', zh:'磁通量的变化', aliases:['change in flux','changing flux','changing magnetic flux','flux changes','磁通量改变','磁通量变化'], note:'比较相邻两个时刻。线圈里即使有很强的磁场，只要穿过它的磁通量不变，就没有由此产生的感应电动势。', chapter:'induction'},
+  {id:'rate-of-change', en:'rate of change', zh:'变化快慢（变化率）', aliases:['rate of change of flux','rate of change of magnetic flux','changes more rapidly','变化率','单位时间的变化量'], note:'同样的磁通量变化，若所用时间更短，感应电动势就更大。比较的是每单位时间改变了多少。', chapter:'induction'},
+  {id:'cut-field-lines', en:'cut magnetic field lines', zh:'切割磁感线', aliases:['cut','cutting','cuts','cutting magnetic field lines','cutting field lines','cuts through field lines','cuts the field lines','cut across field lines','切割','切割磁场线','横切磁场'], note:'指运动的导线横穿磁场线。这是示意图语言，场线是帮助读图的标记。沿场线运动时没有横切。', chapter:'induction'},
+  {id:'right-hand-rule', en:"Fleming's right-hand rule", zh:'弗莱明右手定则', aliases:['Fleming’s right-hand rule',"Fleming's right hand rule",'Flemings right hand rule','right-hand rule','right hand rule','发电机右手定则','右手定则'], note:'用于运动导线发电。右手拇指指运动方向，食指指磁场，中指给出闭合时约定感应电流的方向。', chapter:'induction'},
+  {id:'lenz-law', en:"Lenz's law", zh:'楞次定律', aliases:['Lenz’s law','Lenz law',"Lenz' law",'Lenzs law','楞次定律','楞次法则'], note:'感应电流产生的磁场会阻碍引起感应的磁通量变化。要先判断外磁通量是在增加还是减少。', chapter:'induction'},
+  {id:'oppose', en:'oppose the change', zh:'阻碍这一变化', aliases:['opposes the change','opposes the motion','oppose','opposes','opposition','counteract','阻碍变化','阻碍运动','阻碍'], note:'在磁铁与闭合线圈实验中，磁铁靠近时它受到排斥，远离时它受到吸引。两次都在阻碍原来的磁通量变化。', chapter:'induction'},
+  {id:'approach', en:'approach', zh:'靠近', aliases:['approaches','approaching','moves towards','moving towards','towards the coil','moves closer','接近','向线圈靠近','移近'], note:'在磁铁与线圈实验中，指磁极到线圈的距离正在变小。画出运动箭头可帮助判断。', chapter:'induction', simple:true},
+  {id:'withdraw', en:'withdraw', zh:'抽出或移开', aliases:['withdrawn','withdrawing','withdraws','move away','moves away','moving away','recede','receding','远离','抽出','拉远'], note:'例如 the magnet is withdrawn 表示磁铁被拉离线圈。若线圈闭合，它近端的感应磁极会吸引正在远离的磁铁。', chapter:'induction'},
+  {id:'attract', en:'attract', zh:'吸引', aliases:['attracts','attraction','attracted','unlike poles attract','相吸','异极相吸'], note:'异名磁极相吸。判断线圈靠近磁铁的一端是什么极，就能判断它们互相吸引还是排斥。', chapter:'induction'},
+  {id:'repel', en:'repel', zh:'排斥', aliases:['repels','repulsion','repelled','like poles repel','相斥','同极相斥'], note:'同名磁极相斥。例如磁铁的 N 极靠近闭合线圈时，线圈朝向磁铁的一端表现为 N 极。', chapter:'induction'},
+  {id:'near-face', en:'near face', zh:'线圈的近端面', aliases:['near end','near face of the coil','face nearest the magnet','viewed from the magnet','靠近磁铁的一端','近端','近端面','从磁铁一侧看'], note:'指面对磁铁的那个端面。从这一端看，约定电流逆时针绕行时，这一端是 N 极。顺时针时是 S 极。', chapter:'induction'},
+  {id:'stationary', en:'stationary', zh:'静止的', aliases:['at rest','held still','kept still','not moving','静止','保持不动'], note:'磁铁和线圈都保持静止，外磁场也不变时，穿过线圈的磁通量不变，感应电动势为零。', chapter:'induction'},
+  {id:'right-hand-grip', en:'right-hand grip rule', zh:'右手螺旋定则', aliases:['right hand grip rule','right-hand curl rule','right hand curl rule','right-hand thumb rule','右手握拳定则','右手握持定则','安培定则'], note:'用于线圈时，右手四指顺着约定电流绕行的方向弯曲，拇指指向线圈的 N 极。', chapter:'induction'},
+  {id:'generator', en:'generator', zh:'发电机', aliases:['electric generator','generators','electrical generator'], note:'用机械运动使磁通量改变，从而产生电动势。线圈接到闭合外电路时，电流可驱动用电器。', chapter:'generator', simple:true},
+  {id:'ac-generator', en:'AC generator', zh:'交流发电机', aliases:['a.c. generator','alternator','alternating-current generator','alternating current generator','交流发电机模型'], note:'在本课模型中，线圈在一对磁极之间转动，一圈产生一个完整的交变电动势周期。', chapter:'generator'},
+  {id:'generator-effect', en:'generator effect', zh:'发电机效应', aliases:['generating effect','generator action','发电效应'], note:'例如将导线横穿磁场移动，导线两端会产生电动势。运动方向反过来，感应电动势的极性也反过来。', chapter:'generator'},
+  {id:'slip-rings', en:'slip rings', zh:'滑环（集电环）', aliases:['slip ring','slip-rings','slip-ring','two complete rings','continuous rings','集电环','滑动环','两个完整的金属环'], note:'两只彼此绝缘的完整金属环各接线圈一端。它们随线圈旋转，每端通过自己的滑环始终连接同一只固定电刷。', chapter:'generator'},
+  {id:'terminal', en:'terminal', zh:'接线端', aliases:['terminals','output terminal','output terminals','端子','输出端','接线柱'], note:'读线圈两端电压时先选定端子顺序，例如 X 相对 Y。调换电表接线会把读数的正负对调。', chapter:'generator'},
+  {id:'external-circuit', en:'external circuit', zh:'外电路', aliases:['outside circuit','外部电路','外接电路'], note:'发电机外面的接线和用电器所在的电路。说“电流反向”时，可以固定观察外电路中同一段导线。', chapter:'generator'},
+  {id:'cycle', en:'one complete cycle', zh:'一个完整周期', aliases:['cycle','complete cycle','one cycle','full cycle','完整循环','完整周期'], note:'波形从某一状态出发，再回到同一状态且变化趋势也相同。例如从一个正峰到下一个正峰。', chapter:'generator'},
+  {id:'period', en:'period', zh:'周期', aliases:['time period','period T','周期时长','周期T'], note:'完成一次完整重复所用的时间，单位是秒（s）。波峰到相邻波谷只经过半个周期。', chapter:'generator'},
+  {id:'oscilloscope', en:'oscilloscope', zh:'示波器', aliases:['oscilloscopes','cathode-ray oscilloscope','cathode ray oscilloscope','CRO','阴极射线示波器'], note:'能把电压随时间的变化显示为曲线。在本课的图中，横轴是时间，纵轴是电压。', chapter:'generator'},
+  {id:'trace', en:'trace', zh:'示波器上的曲线', aliases:['traces','oscilloscope trace','oscilloscope traces','voltage trace','示波曲线','示波器轨迹'], note:'在本课读图题里，a trace 是屏幕上画出的那条曲线。two traces 表示同一张图上有两条曲线可供比较。', chapter:'generator'},
+  {id:'frequency', en:'frequency', zh:'频率', aliases:['frequency f','cycles per second','频次','每秒周期数'], note:'每秒完成的周期数，单位是赫兹（Hz）。周期 T 用秒表示时，频率 f = 1/T。', chapter:'generator'},
+  {id:'peak', en:'peak', zh:'波峰或峰值', aliases:['peaks','positive peak','peak value','peak e.m.f.','peak emf','maximum value','正峰值','峰值','波峰'], note:'波峰是曲线最高的那个位置。读正峰值时从零线读到正峰，单位与纵轴相同。', chapter:'generator'},
+  {id:'trough', en:'trough', zh:'波谷', aliases:['troughs','negative peak','negative maximum','most negative','负峰','负峰值','波谷'], note:'曲线最低的位置。若读数为 −2 V，符号表示端子极性与正峰时相反，电动势的大小是 2 V。', chapter:'generator'},
+  {id:'amplitude', en:'amplitude', zh:'振幅', aliases:['maximum magnitude','wave amplitude','幅值','振幅大小'], note:'本课对称交流波形相对零线的最大偏离。若波形从 −3 V 到 +3 V，振幅是 3 V。', chapter:'generator'},
+  {id:'rotation-speed', en:'speed of rotation', zh:'转速', aliases:['rotational speed','rotation speed','rotate faster','rotates faster','spin faster','转得更快','旋转速度'], note:'在同一台理想发电机中，提高转速后，一圈用时缩短，电动势的峰值和频率都增大。', chapter:'generator'},
+  {id:'zero-crossing', en:'zero crossing', zh:'过零点', aliases:['zero crossings','crosses zero','passes through zero','过零','零点'], note:'波形由正变负或由负变正经过零的位置。可以与转动动画中线圈两边瞬时沿磁场线运动的画面对照。', chapter:'generator'},
+  {id:'plane-coil', en:'plane of the coil', zh:'线圈平面', aliases:['plane of coil','coil plane','plane of the loop','线框平面','线圈所在平面'], note:'想象在线框四边上铺一张平纸。线圈平面与磁场垂直时，本课旋转模型两长边瞬时沿磁场运动，电动势为零。', chapter:'generator'},
+  {id:'state', en:'state', zh:'写出', aliases:['give','write down','state the direction','写出结论','给出'], note:'“State the direction” 要写清方向，例如“从 X 到 Y”。先看清题目规定的观察方向和标号。', chapter:'exam'},
+  {id:'describe', en:'describe', zh:'描述', aliases:['describe what happens','describe the effect','描述现象','描述变化'], note:'写清能观察到的现象或变化。例如“磁铁移入时指针向右偏，停住后指针回到零”。', chapter:'exam'},
+  {id:'explain', en:'explain', zh:'解释原因', aliases:['explain why','give a reason','account for','解释','说明原因'], note:'把原因连到结果。例如“同一条线圈边运动方向反转，所以外电路中感应电流的方向反转”。', chapter:'exam'},
+  {id:'predict', en:'predict', zh:'预测', aliases:['predict what happens','predict the effect','预判','推测结果'], note:'根据已知条件写出下一步会怎样，例如把磁铁拉得更快，电压表的最大偏转会更大。', chapter:'exam'},
+  {id:'calculate', en:'calculate', zh:'计算', aliases:['calculates','calculated','calculation','work out','计算出','求出'], note:'题目要一个数值。先写所用关系式，再代入数值并写单位，例如用 f = 1/T 求频率。', chapter:'exam', simple:true},
+  {id:'successive', en:'successive', zh:'相邻的（接连的）', aliases:['consecutive','one after another','相邻的','连续的'], note:'two successive peaks 指一个波峰和紧接着的下一个波峰，两者的时间间隔是一个周期。', chapter:'exam'},
+  {id:'negligible', en:'negligible', zh:'可忽略的', aliases:['negligibly small','can be neglected','可忽略不计','忽略不计'], note:'negligible resistance 表示这部分电阻很小，解这道题时可按零处理。', chapter:'exam'},
+  {id:'halve', en:'halve', zh:'减半', aliases:['halves','halved','halving','is halved','becomes half','减为一半','变成原来的一半'], note:'the period halves 表示周期变成原来的一半，例如从 2 s 变成 1 s。', chapter:'exam'},
+  {id:'double', en:'double', zh:'变为两倍', aliases:['doubles','doubled','doubling','is doubled','becomes twice as large','加倍','翻倍','变为原来的两倍'], note:'the speed doubles 表示转速变成原来的两倍，例如从每秒 1 圈变成每秒 2 圈。', chapter:'exam', simple:true},
+  {id:'sketch', en:'sketch', zh:'画草图', aliases:['sketch the graph','sketch a graph','draw the graph','画出大致图像','画草图'], note:'先认清横纵轴，在适当位置标出零点、峰和谷。比较曲线时，两条曲线要使用相同刻度。', chapter:'exam'},
+  {id:'compare', en:'compare', zh:'比较', aliases:['compare and contrast','compared with','compare the graphs','作比较','比较图像'], note:'指明比较哪两种情况，以及哪个量相同或怎样改变。例如“磁场变强时，峰值增加，周期保持不变”。', chapter:'exam'},
+  {id:'reverse-direction', en:'reverses direction', zh:'方向反转', aliases:['reverses','reverse','reversed','reverse the direction','changes direction','in the opposite direction','方向相反','反向','反转'], note:'答题时写出主语。线圈电流、外电路电流、导线受力以及线圈转向是不同的量。', chapter:'exam'},
+  {id:'remains-constant', en:'remains constant', zh:'保持不变', aliases:['stays the same','unchanged','does not change','remains the same','不改变','保持恒定'], note:'说明哪个量保持不变。例如“转速不变而磁场变强时，交流电的频率保持不变”。', chapter:'exam'},
+  {id:'increases', en:'increases', zh:'增大', aliases:['increase','becomes larger','becomes greater','increases in magnitude','增加','变大','变强'], note:'在图像题中写清增加的量，例如峰值增大。若指负电压的绝对值变大，可写 increases in magnitude。', chapter:'exam', simple:true},
+  {id:'decreases', en:'decreases', zh:'减小', aliases:['decrease','reduces','becomes smaller','decreases in magnitude','降低','减弱','变小'], note:'在比较题中写清减小的物理量。例如“转速增加时，完成一圈所需的时间减小”。', chapter:'exam', simple:true}
+];
+
+</script>
+<script>
+window.EMWRITING = [
+  {
+    id: "motor-commutator",
+    scene: "switch",
+    title: "用两句英文解释 d.c. motor 为什么持续转动",
+    prompt: "A simple d.c. motor is turning. Explain how its split-ring commutator keeps the coil turning in the same direction.",
+    supportChinese: "先填两个关键处：多久换接一次？哪里流动的 current 会反向？第二句跟着红色 A，看它换到轴的另一侧后 force 怎么变。",
+    frame: "Every ___, the split-ring commutator reverses the current in ___. As the two sides exchange positions, the forces ___, so the turning effect ___.",
+    points: [
+      {en: "The current in the coil reverses every half-turn.", zh: "交代了换向的对象和时机：coil 里的 current，每半圈反向一次。"},
+      {en: "The forces reverse as the sides exchange positions, giving a turning effect in the same direction.", zh: "把两件事连起来：两边互换位置，force 也反向，因此转动效果保持同向。"}
+    ],
+    model: "The split-ring commutator reverses the current in the coil every half-turn. The forces reverse as the two sides exchange positions, so the turning effect stays in the same direction."
+  },
+  {
+    id: "lenz-withdraw",
+    scene: "direction",
+    title: "用 Lenz’s law 解释 N pole 拉远时的观察",
+    prompt: "A north pole is pulled away from a closed coil. Explain why the face of the coil nearest the magnet becomes a south pole. State the direction of the induced current as seen from the magnet.",
+    supportChinese: "先确定 external flux 的变化趋势，再说 near face 怎样阻碍这次变化。最后把眼睛放在磁铁这一侧判断 clockwise 或 anticlockwise。",
+    frame: "As the magnet moves away, the magnetic flux through the coil ___. The induced current opposes this change by ___. Viewed from the magnet, the current is ___.",
+    points: [
+      {en: "The magnetic flux from the magnet through the coil decreases.", zh: "解释拉远怎样改变了穿过 coil 的 external magnetic flux。"},
+      {en: "The induced current opposes this decrease: the near face becomes a south pole and attracts the retreating north pole.", zh: "S near face 吸引正在退开的 N，阻碍原有磁通减弱。"},
+      {en: "Viewed from the magnet, the conventional induced current is clockwise.", zh: "从磁铁侧看，S 面的常规感应电流沿顺时针。"}
+    ],
+    model: "As the north pole moves away, the magnetic flux through the coil decreases. The induced current opposes this decrease. The near face becomes a south pole and attracts the retreating magnet. Viewed from the magnet, the induced current is clockwise."
+  },
+  {
+    id: "generator-slip-rings",
+    scene: "rotate",
+    title: "用英语解释 a.c. generator 输出为什么变号",
+    prompt: "A coil rotates steadily in a uniform magnetic field. Its ends are connected to two slip rings and stationary brushes. Explain why the potential difference across the brushes reverses after half a turn.",
+    supportChinese: "先跟着同一段 wire 比较半圈前后切过 field lines 的方向。然后跟着同一个 brush，看它连接的 coil end 有没有换。",
+    frame: "After half a turn, each side of the coil … . Each brush … . Therefore, the potential difference … .",
+    points: [
+      {en: "Each side cuts the magnetic field lines in the opposite direction after half a turn.", zh: "半圈后，同一条边的运动方向反转，切过磁场的方向随之反转。"},
+      {en: "The induced e.m.f. in the coil therefore reverses.", zh: "从切割方向反转推到 coil 中的 induced e.m.f. 反向。"},
+      {en: "Each brush stays connected to the same end of the coil through its own slip ring, so the output polarity reverses.", zh: "每只 brush 始终连原来的 coil end，外端子保留了这次 polarity reversal。"}
+    ],
+    model: "After half a turn, each side of the coil cuts the field lines in the opposite direction, so the induced e.m.f. reverses. Each brush stays connected to the same end of the coil through its slip ring. The potential difference across the brushes therefore reverses."
+  },
+  {
+    id: "generator-trace",
+    scene: "graph",
+    title: "独立描述 oscilloscope 上的两项变化",
+    prompt: "An a.c. generator drives an oscilloscope. The speed of rotation is doubled while all other conditions and the oscilloscope settings stay the same. Describe and explain two changes to the voltage–time trace.",
+    supportChinese: "先遮住句首提示，自己写两句。读图时先看纵向的 peak，再看相邻 positive peaks 的横向间隔，每一个变化都要写出原因。",
+    frame: "The peak e.m.f. … because … . The time between successive positive peaks … because … .",
+    points: [
+      {en: "The peak e.m.f. doubles.", zh: "明确说 peak 的高度变为原来的两倍。"},
+      {en: "The sides cut magnetic field lines twice as fast at corresponding positions.", zh: "解释峰值变化时，在前后两次相同的线圈位置比较切割速率。"},
+      {en: "The period halves (equivalently, the frequency doubles).", zh: "说明横向间距减半，或说明每秒出现的完整周期数加倍。"},
+      {en: "Each complete rotation now takes half as long, and one rotation produces one complete cycle.", zh: "把一圈的时间和一个周期的时间连起来。"}
+    ],
+    model: "The peak e.m.f. doubles because the sides of the coil cut the magnetic field lines twice as fast. Each rotation takes half as long and produces one complete cycle, so the period halves."
+  }
+];
+
+</script>
+<script>
+(() => {
+  'use strict';
+
+  const key = 'em-lab-term-languages-v1';
+  const style = `
+    #dictDock{margin-top:15px;border-top:1px solid #d1d9cf;padding:12px 0 0;color:#173d3a}
+    #dictDock .td-dockhead{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px}
+    #dictDock .td-dockhead b{font-size:12px;letter-spacing:.025em}#dictDock .td-open{background:transparent;border:0;padding:2px;color:#0b5f57;font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+    #dictDock .td-chips{display:flex;flex-wrap:wrap;gap:5px}#dictDock .td-chip{font:inherit;line-height:1.3;font-size:11.5px;color:#23584c;background:#f3f7f0;border:1px solid #c3d4c7;border-radius:5px;padding:3px 6px;text-align:left;overflow-wrap:anywhere}
+    #dictOpen{white-space:nowrap}#td-dialog{width:min(700px,94vw);height:min(690px,86vh);height:min(690px,86dvh);max-height:92vh;padding:0;overflow:hidden;color:#183b3c;background:#fffefa;border:1px solid #b5c9c0;border-radius:14px;box-shadow:0 14px 60px #0e332f42}
+    #td-dialog[open]{display:flex;flex-direction:column}#td-dialog::backdrop{background:rgba(15,40,37,.55)}#td-dialog *{box-sizing:border-box}
+    #td-dialog button{appearance:none;cursor:pointer;color:inherit;font:inherit;line-height:1.3}#td-dialog button:focus-visible,#td-dialog input:focus-visible,#dictDock button:focus-visible{outline:3px solid #b57e2d;outline-offset:2px}
+    #td-dialog .td-head{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:15px 20px 8px}#td-dialog h2{font-size:21px;letter-spacing:-.025em;margin:0;color:#163d39}
+    #td-dialog .td-close{border:1px solid #bfcdc3;border-radius:6px;padding:5px 11px;background:#fffefa;font-size:13px}
+    #td-dialog .td-search{padding:0 20px 12px;border-bottom:1px solid #d7e0d8}#td-dialog .td-search label{display:block;font-size:13px;color:#486462;margin:0 0 7px;line-height:1.5}
+    #td-dialog .td-bar{display:flex;gap:6px}#td-dialog input{flex:1;min-width:0;background:#fffefa;color:#182f36;font:inherit;padding:8px 10px;border:1px solid #9eb5a9;border-radius:7px;font-size:15px;height:39px}#td-dialog input::placeholder{color:#70807c}#td-dialog .td-clear{border:1px solid #c9d4cd;font-size:12px;border-radius:7px;background:#f0f5ef;padding:5px 8px}#td-dialog .td-clear[hidden]{display:none}
+    #td-dialog .td-scroll{overflow-y:auto;min-height:0;scrollbar-width:thin;padding:0 20px 14px;overscroll-behavior:contain}
+    #td-dialog .td-caption{font-size:12px;color:#526b62;margin:13px 0 5px;line-height:1.45}#td-dialog .td-group{font-weight:750;color:#48685c;font-size:12px;padding:13px 0 3px;margin:0;border:0}#td-dialog .td-card{border-bottom:1px solid #dae2d8;padding:13px 0 12px;scroll-margin-top:4px}#td-dialog .td-card:last-child{border-bottom:0}
+    #td-dialog .td-name{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;line-height:1.4}#td-dialog .td-name b{font-size:17px;color:#153c3b;overflow-wrap:anywhere}#td-dialog .td-name span{font-size:14px;color:#547068;font-weight:650}
+    #td-dialog .td-copy{margin:5px 0 7px;font-size:14px;line-height:1.6;color:#3e5657}#td-dialog .td-simple{display:block;color:#294f49}
+    #td-dialog .td-pref{display:flex;align-items:center;gap:3px;flex-wrap:wrap}#td-dialog .td-pref span{margin-right:6px;color:#536a61;font-size:12px}#td-dialog .td-pref button{background:#fffefa;border:1px solid #c6d2cb;border-radius:6px;padding:4px 9px;font-size:12px;color:#3d534c}#td-dialog .td-pref button[aria-pressed=true]{background:#dcece1;color:#164f40;border-color:#78a38c;font-weight:750}
+    #td-dialog .td-empty{padding:20px 0;font-size:14px;color:#465e56;line-height:1.65}#td-dialog .td-all{border:1px solid #bfcdc3;border-radius:6px;font-size:12px;padding:6px 11px;margin-top:9px;background:#edf4ef;color:#144f43}
+    #td-dialog .td-link{padding-top:11px;margin:7px 0 1px;border-top:1px solid #d7e0d8;font-size:13px;line-height:1.6}#td-dialog .td-link a{color:#0c675b;font-weight:700;text-underline-offset:2px}#td-dialog .td-link small{display:block;color:#617068;font-size:12px;margin-top:3px}
+    @media(max-width:560px){#td-dialog .td-head{padding:13px 13px 8px}#td-dialog .td-search{padding:0 13px 10px}#td-dialog .td-scroll{padding:0 13px 10px}#td-dialog .td-name b{font-size:16px}#td-dialog .td-card{padding:11px 0}}
+  `;
+  let preferences = Object.create(null);
+  try {
+    const saved = JSON.parse(localStorage.getItem(key) || '{}');
+    if (saved && typeof saved === 'object' && !Array.isArray(saved)) {
+      Object.entries(saved).forEach(([id, value]) => { if (value === 'zh') preferences[id] = 'zh'; });
+    }
+  } catch {}
+  const preferred = id => preferences[id] === 'zh' ? 'zh' : 'en';
+  let entries = [], lookup = new Map(), lessonTerms = [], callback = null;
+  let dialog, search, list, scroll, caption, clear, dock, trigger, previousModal, returnFocus;
+  let selected = null, initialized = false, indexView = false;
+  const esc = x => String(x ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const norm = x => String(x ?? '').normalize('NFKC').toLowerCase().replace(/[’‘`]/g,"'")
+    .replace(/(?:\b(?:[a-z]\.){2,}(?:[a-z]\b)?|\b[a-z](?:\.[a-z]){1,}\.?)/g,s=>s.replace(/\./g,''))
+    .replace(/['’]s\b/g,'').replace(/[^a-z0-9\u3400-\u9fff]+/g,' ').trim().replace(/\s+/g,' ');
+  const rootWord = w => w.length>4 && w.endsWith('ies') ? w.slice(0,-3)+'y' :
+    w.length>4 && /(ches|shes|xes|zes|sses)$/.test(w)?w.slice(0,-2):w.length>3&&/[^s]s$/.test(w)?w.slice(0,-1):w;
+  const stem = s => s.split(' ').map(rootWord).join(' ');
+  const flatten = v => (Array.isArray(v)?v:v?[v]:[]).flatMap(s=>String(s).split(/[|;；、]/)).map(s=>s.trim()).filter(Boolean);
+  function prepare() {
+    const unique = new Set();
+    entries = (Array.isArray(window.EMVOCAB)?window.EMVOCAB:[]).filter(e=>{
+      if (!e || !e.id || !e.en || !e.zh || unique.has(e.id)) return false;
+      unique.add(e.id);return true;
+    }).map(e=>{
+      const tokens = [...new Set([e.en,e.zh,...flatten(e.aliases),e.id].map(norm).filter(Boolean))];
+      return {...e,tokens,stems:tokens.map(stem)};
+    });
+    lookup = new Map(entries.map(e=>[e.id,e]));
+  }
+  function matches(e, term, normalized) {
+    let score = 0;
+    const text=' '+normalized+' ', cjk=/[\u3400-\u9fff]/;
+    for (let i=0;i<e.tokens.length;i++) {
+      const name=e.tokens[i], st=e.stems[i];
+      if(name===term||st===normalized) score=Math.max(score,1000);
+      // English phrase matches require complete word boundaries; Chinese has none between words.
+      else if((cjk.test(st)?normalized.includes(st):text.includes(' '+st+' ')))score=Math.max(score,700+Math.min(100,st.length));
+      else if(name.startsWith(term)||st.startsWith(normalized))score=Math.max(score,490);
+      else if(name.includes(term)||st.includes(normalized))score=Math.max(score,300);
+    }
+    return score;
+  }
+  function card(e) {
+    const lang=preferred(e.id), primary=lang==='en'?e.en:e.zh, secondary=lang==='en'?e.zh:e.en;
+    const explanation=[e.simple,e.note].filter(t=>typeof t==='string'&&t.trim()).map(t=>t.trim()).filter((v,i,a)=>a.indexOf(v)===i);
+    return '<article class="td-card" data-term-card="'+esc(e.id)+'"><div class="td-name"><b>'+esc(primary)+'</b><span>'+esc(secondary)+'</span></div>'+
+      (explanation.length?'<p class="td-copy">'+explanation.map(t=>'<span class="td-simple">'+esc(t)+'</span>').join('')+'</p>':'')+
+      '<div class="td-pref" role="group" aria-label="'+esc(e.en)+' 的课文用词"><span>课文里显示</span>'+['en','zh'].map(l=>'<button type="button" data-td-pref="'+l+'" data-td-id="'+esc(e.id)+'" aria-pressed="'+(lang===l)+'">'+(l==='en'?'English':'中文')+'</button>').join('')+'</div></article>';
+  }
+  function populateDock(){
+    if(!dock)return;
+    dock.innerHTML='<div class="td-dockhead"><b>本节术语</b><button type="button" class="td-open" data-td-home>查词</button></div><div class="td-chips">'+lessonTerms.slice(0,4).map(e=>'<button type="button" class="td-chip" data-td-term="'+esc(e.id)+'">'+esc(preferred(e.id)==='zh'?e.zh:e.en)+'</button>').join('')+'</div>';
+  }
+  function external(raw,exactMatch){
+    const word=raw.trim().toLowerCase().replace(/[’‘]/g,"'").replace(/[.,!?;:]+$/,'');
+    if (!exactMatch && /^[a-z][a-z'-]{0,48}$/.test(word)) {
+      const url='https://dictionary.cambridge.org/dictionary/english-chinese-simplified/'+encodeURIComponent(word);
+      return '<p class="td-link"><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">到剑桥英汉词典查 “'+esc(word)+'”（联网） ↗</a></p>';
+    }
+    if (/[a-z]/i.test(raw) && raw.trim().split(/\s+/).length>=3 && !exactMatch) {
+      return '<p class="td-link"><a href="https://dictionary.cambridge.org/translate/english-chinese-simplified/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">去剑桥做整句翻译（联网） ↗</a><small>打开后粘贴原句，选择 Translate。</small></p>';
+    }
+    return '';
+  }
+  function render(){
+    const raw=search.value.trim(), query=norm(raw), normalized=stem(query), exact=selected&&lookup.get(selected);
+    clear.hidden=!raw&&!exact;
+    const group=(label,items)=>items.length?'<h3 class="td-group">'+label+'</h3>'+items.map(card).join(''):'';
+    if(exact){caption.textContent='所选术语';list.innerHTML=card(exact)+'<button type="button" class="td-all" data-td-home>返回本节词表</button>';}
+    else if(query){
+      const results=entries.map(e=>[matches(e,query,normalized),e]).filter(([score])=>score>0).sort((a,b)=>b[0]-a[0]||a[1].en.localeCompare(b[1].en));
+      caption.textContent=results.length?'匹配到 '+results.length+' 个课内术语':'未找到匹配的课内术语';
+      const fallback=external(raw,results.some(([score])=>score===1000));
+      list.innerHTML=(results.length?results.map(([,e])=>card(e)).join(''):fallback?'':'<div class="td-empty">可以只输入题目里的一个关键词，例如 <b>current</b> 或 <b>磁场</b>。</div>')+fallback;
+    }else{
+      caption.textContent=indexView?'全部 '+entries.length+' 个课内术语':lessonTerms.length?'本节涉及 '+lessonTerms.length+' 个术语':'课内术语';
+      const rest=entries.filter(e=>indexView||!lessonTerms.includes(e)).sort((a,b)=>a.en.localeCompare(b.en));
+      list.innerHTML=indexView||!lessonTerms.length?rest.map(card).join(''):group('本节',lessonTerms)+'<button type="button" class="td-all" data-td-index>查看全部 '+entries.length+' 个术语</button>';
+    }
+  }
+  function ensure(){if(!initialized)init();}
+  function open(query='') {
+    ensure();selected=null;indexView=false;search.value=String(query??'');show();
+  }
+  function openIndex(){ensure();selected=null;indexView=true;search.value='';show();}
+  function openTerm(id){ensure();if(!lookup.has(id)){open(String(id||''));return;}selected=id;indexView=false;search.value='';show();}
+  function show(){
+    if(!dialog.open){
+      previousModal=[...document.querySelectorAll('dialog[open]')].find(d=>d!==dialog)||null;
+      returnFocus=document.activeElement;
+      previousModal?.close();dialog.showModal();
+    }
+    render();scroll.scrollTop=0;
+    if(selected||window.matchMedia('(max-width:560px)').matches){dialog.querySelector('.td-close').focus({preventScroll:true});}
+    else search.focus({preventScroll:true});
+  }
+  function setLesson(index,ids){
+    ensure();lessonTerms=[...new Set(Array.isArray(ids)?ids:[])].map(id=>lookup.get(id)).filter(Boolean);populateDock();
+    if(dialog.open&&!selected&&!search.value.trim()&&!indexView)render();
+  }
+  function init(options={}){
+    if(typeof options.onPreference==='function')callback=options.onPreference;
+    if(initialized){prepare();populateDock();return;}
+    initialized=true;prepare();
+    const sheet=document.createElement('style');sheet.textContent=style;document.head.appendChild(sheet);
+    dialog=document.createElement('dialog');dialog.id='td-dialog';dialog.dataset.termDesk='';dialog.setAttribute('aria-labelledby','td-title');
+    dialog.innerHTML='<div class="td-head"><h2 id="td-title">双语术语查询</h2><button type="button" class="td-close">关闭</button></div><div class="td-search"><label for="td-query">输入中文、英文，或粘贴英文题干查其中的物理词。</label><div class="td-bar"><input id="td-query" type="search" autocomplete="off" placeholder="例如 split-ring、感应电流、e.m.f."><button type="button" class="td-clear" hidden>清空</button></div></div><div class="td-scroll"><p class="td-caption" role="status" aria-live="polite"></p><div class="td-results"></div></div>';
+    document.body.appendChild(dialog);
+    search=dialog.querySelector('input');list=dialog.querySelector('.td-results');scroll=dialog.querySelector('.td-scroll');caption=dialog.querySelector('.td-caption');clear=dialog.querySelector('.td-clear');
+    trigger=document.querySelector('#dictOpen');dock=document.querySelector('#dictDock');
+    trigger?.addEventListener('click',()=>open());dock?.addEventListener('click',ev=>{const btn=ev.target.closest('button');if(!btn)return;if(btn.dataset.tdTerm)openTerm(btn.dataset.tdTerm);else open();});
+    search.addEventListener('input',()=>{selected=null;indexView=false;render();scroll.scrollTop=0;});
+    clear.onclick=()=>{selected=null;indexView=false;search.value='';render();scroll.scrollTop=0;search.focus();};
+    function restoreAfterClose(){
+      if(dialog.open)return;
+      if(previousModal?.isConnected&&!previousModal.open&&!document.querySelector('dialog[open]'))previousModal.showModal();
+      if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});else if(!previousModal)trigger?.focus({preventScroll:true});
+      previousModal=null;returnFocus=null;
+    }
+    function dismiss(){dialog.close();restoreAfterClose();}
+    dialog.querySelector('.td-close').onclick=dismiss;
+    dialog.addEventListener('cancel',ev=>{ev.preventDefault();dismiss();});
+    dialog.addEventListener('close',()=>{if(previousModal||returnFocus)restoreAfterClose();});
+    dialog.addEventListener('click',ev=>{
+      if(ev.target===dialog){const r=dialog.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)dismiss();return;}
+      const button=ev.target.closest('button');if(!button)return;
+      if(button.hasAttribute('data-td-home')||button.hasAttribute('data-td-index')){
+        indexView=button.hasAttribute('data-td-index');selected=null;search.value='';render();scroll.scrollTop=0;dialog.querySelector('.td-close').focus({preventScroll:true});return;
+      }
+      const id=button.dataset.tdId,lang=button.dataset.tdPref;
+      if(!lookup.has(id)||!['en','zh'].includes(lang)||preferred(id)===lang)return;
+      if(lang==='zh')preferences[id]='zh';else delete preferences[id];
+      try{localStorage.setItem(key,JSON.stringify(preferences));}catch{}
+      const at=scroll.scrollTop;
+      callback?.(id,lang);populateDock();render();scroll.scrollTop=at;
+      [...list.querySelectorAll('[data-td-pref]')].find(b=>b.dataset.tdId===id&&b.dataset.tdPref===lang)?.focus({preventScroll:true});
+    });
+    populateDock();
+  }
+  window.TermDesk={init,open,openIndex,openTerm,preferred,setLesson};
+})();
+
+</script>
+<script>
+(() => {
+  'use strict';
+
+  const proseIds = ['lead', 'tryline', 'guide', 'demo'];
+  const scope = '#main, #side, #ringcompare, .lookitem, #writing, [data-term-text]';
+  const skip = [
+    'script', 'style', 'svg', 'canvas', 'textarea', 'input', 'select',
+    'option', 'output', 'a', '[contenteditable="true"]', '.examwrite',
+    '#writing', '[data-exam-english]', '[data-no-terms]', '#termDialog', '#dictDock', '#wordslab',
+    '[data-term-desk]', '[data-vocab-panel]', '.tt-word'
+  ].join(',');
+  const labScope = [
+    '#lab p', '#lab h3', '#lab h4', '#lab figcaption', '#lab label',
+    '#lab button', '#lab .mot-info', '#lab .mot-data', '#lab .mot-bottom',
+    '#lab .gen-note', '#lab .gen-key', '#lab .len-controls', '#lab .len-facts',
+    '#lab .len-note', '#lab .len-legend', '#lab [data-len="caption"]',
+    '#lab [data-len="headline"]', '#lab [data-len="legend"]'
+  ].join(',');
+  const noNestedControl = 'button, a, summary, label, [role="button"], [role="link"]';
+  const firstUnit = new Map();
+  const byId = new Map();
+  const aliases = new Map();
+  const originals = new WeakMap();
+  const pending = new Set();
+  let vocabulary;
+  let expression;
+  let observer;
+  let timer;
+  let initialised = false;
+  let activeScene = 0;
+  let liveTranslations = false;
+
+  function key(s) {
+    return s.replace(/[‐‑‒–—]/g,'-').replace(/[‘’]/g,"'").replace(/\s+/g,' ').toLowerCase().trim();
+  }
+  function escaped(s) {
+    return s.replace(/[.*+?^${}()|[\]\\]/g,c=>'\\'+c);
+  }
+  function pattern(s) {
+    return escaped(s).replace(/-/g,'[-‐‑‒–—]').replace(/'/g,"['‘’]").replace(/ /g,'\\s+');
+  }
+  function put(text, item, language) {
+    if (typeof text !== 'string') return;
+    const term = key(text);
+    if (!term || aliases.has(term)) return;
+    if (language === 'en' && !/[a-z]/i.test(term)) return;
+    aliases.set(term, {item, language});
+  }
+  function prepare() {
+    if (!Array.isArray(window.EMVOCAB) || !window.EMVOCAB.length) return false;
+    if (vocabulary === window.EMVOCAB) return true;
+    vocabulary = window.EMVOCAB;
+    byId.clear(); aliases.clear(); firstUnit.clear();
+    for (const item of vocabulary) {
+      if (!item || !item.id || !item.en || !item.zh) continue;
+      byId.set(String(item.id), item);
+      put(item.en,item,'en');
+    }
+    for (const item of byId.values()) {
+      const alt = Array.isArray(item.aliases) ? item.aliases : [];
+      for (const a of alt) if (typeof a === 'string' && !/[\u3400-\u9fff]/.test(a)) put(a,item,'en');
+    }
+    const nouns = new Set(('battery wire motor generator coil magnet field force current brush commutator ring turn pole circuit wire conductor loop terminal contact electron charge meter galvanometer voltmeter ammeter period frequency peak trough cycle axis battery electromagnet angle').split(' '));
+    for (const [word, info] of [...aliases]) {
+      if (info.language !== 'en') continue;
+      const last = word.match(/([a-z]+)$/)?.[1];
+      if (!last) continue;
+      let candidate;
+      if (nouns.has(last)) {
+        const plural = last === 'axis' ? 'axes' : /[^aeiou]y$/.test(last) ? last.slice(0,-1)+'ies' : last==='brush'?'brushes':last+'s';
+        candidate = word.slice(0,-last.length)+plural;
+      } else if (last.endsWith('s') && nouns.has(last.slice(0,-1))) {
+        candidate = word.slice(0,-1);
+      } else if (last === 'brushes') {
+        candidate = word.slice(0,-2);
+      } else if (last === 'batteries' || last === 'frequencies') {
+        candidate = word.slice(0,-3)+'y';
+      }
+      if (candidate) put(candidate,info.item,'en');
+    }
+    const alternatives = [...aliases.keys()].sort((a,b)=>b.length-a.length).map(pattern);
+    expression = alternatives.length ? new RegExp(alternatives.join('|'),'giu') : null;
+    const unitsList = typeof units !== 'undefined' && Array.isArray(units) ? units : [];
+    unitsList.forEach((unit, i) => {
+      for (const field of ['lead','task','guide','demo']) {
+        for (const hit of matches(unit[field] || '')) if (hit.lang==='en' && !firstUnit.has(hit.id)) firstUnit.set(hit.id,i);
+      }
+    });
+    for (const item of byId.values()) {
+      const v = item.firstScene ?? item.introScene;
+      const index = typeof v === 'number' ? v : unitsList.findIndex(unit=>unit.id===v);
+      if (index >= 0) firstUnit.set(String(item.id),index);
+    }
+    liveTranslations = [...byId.keys()].some(prefersChinese);
+    return true;
+  }
+  function matches(text) {
+    if (!expression || !text) return [];
+    const found=[];
+    expression.lastIndex=0;
+    for (let m; (m=expression.exec(text));) {
+      const source=m[0], start=m.index, end=start+source.length, info=aliases.get(key(source));
+      if (!info) continue;
+      if (info.language==='en' && (/[a-z0-9]/i.test(text[start-1]||'') || /[a-z0-9]/i.test(text[end]||''))) continue;
+      found.push({start,end,source,lang:info.language,id:String(info.item.id)});
+    }
+    return found;
+  }
+  function prefersChinese(id) {
+    return window.TermDesk?.preferred?.(id)==='zh';
+  }
+  function shortChinese(item,raw) {
+    const exact=item.aliases?.find(a=>typeof a==='string' && key(a)===key(raw));
+    const simple = { 'potential-difference':'电压', 'field-line':'磁场线', 'turning-effect':'转动效应',
+      'half-turn':'半圈', 'rate-of-change':'变化率', 'slip-rings':'滑环', 'turn':'一匝' };
+    if(item.id==='turn' && /turns|number of turns/i.test(raw))return '匝数';
+    if(item.id==='turn' && /(?:half|quarter)/i.test(raw))return '圈';
+    return item.shortZh || (exact && /[\u3400-\u9fff]/.test(exact) ? exact : '') || simple[item.id] || item.zh;
+  }
+  function labels(node) {
+    const {id,raw,lang,first} = originals.get(node);
+    const item=byId.get(id);
+    const chinese=prefersChinese(id);
+    const translation=shortChinese(item,raw);
+    const word=chinese ? translation : (lang==='en'?raw:item.en);
+    const gloss = !chinese && first && !item.simple ? '（'+translation+'）' : '';
+    const result=word+gloss;
+    if (node.textContent!==result) node.textContent=result;
+    if (node.tagName==='BUTTON') {
+      node.title='查看词卡 · '+item.en+' / '+item.zh;
+      node.setAttribute('aria-label', result+'，查看词卡');
+      node.setAttribute('aria-haspopup','dialog');
+    }
+  }
+  function tokensIn(node, seen, firstMode) {
+    if (!node.isConnected || !node.parentElement || !node.data.trim()) return;
+    const el=node.parentElement;
+    if (!/[a-z]/i.test(node.data))return;
+    const text=node.data, hits=matches(text);
+    if (!hits.length) return;
+    const frag=document.createDocumentFragment();
+    const plain=el.closest(noNestedControl)!==null;
+    let pos=0;
+    for (const h of hits) {
+      if (h.start<pos) continue;
+      if (pos<h.start) frag.append(document.createTextNode(text.slice(pos,h.start)));
+      const term=byId.get(h.id);
+      const token=document.createElement(plain?'span':'button');
+      token.className='tt-word'+(plain?' tt-passive':'');
+      token.dataset.ttId=h.id;
+      if (!plain) token.type='button';
+      const isNew=firstMode && !seen.has(h.id) && (!firstUnit.has(h.id)||firstUnit.get(h.id)===activeScene);
+      if(firstMode)seen.add(h.id);
+      if(isNew && !firstUnit.has(h.id))firstUnit.set(h.id,activeScene);
+      // A teaching sentence may already carry its own immediate translation.
+      const following=text.slice(h.end).match(/^\s*[（(]\s*([^（）()]+)\s*[）)]/);
+      const originalGloss=following && [term.zh,shortChinese(term,h.source),...(term.aliases||[])].some(t=>typeof t==='string' && key(t)===key(following[1]));
+      let end=h.end;
+      if (originalGloss) end+=following[0].length;
+      originals.set(token,{id:h.id,raw:h.source,lang:h.lang,first:!!isNew});
+      labels(token);
+      frag.append(token);pos=end;
+    }
+    if(pos<text.length) frag.append(document.createTextNode(text.slice(pos)));
+    node.replaceWith(frag);
+  }
+  function inScope(el) {
+    return !!el?.closest(scope) && !el.closest(skip) && (!el.closest('#lab') || !!el.closest(labScope));
+  }
+  function scan(root, seen=new Set(), firstMode=false) {
+    if (!root || !root.isConnected) return;
+    if (root.nodeType===Node.TEXT_NODE) {if(inScope(root.parentElement))tokensIn(root,seen,firstMode);return;}
+    if (root.nodeType!==Node.ELEMENT_NODE || root.closest(skip)) return;
+    const inside=root.closest('#lab');
+    const walk=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{
+      acceptNode(node) {
+        if(node.nodeType===Node.ELEMENT_NODE) return node.matches(skip) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_SKIP;
+        return (!inside || node.parentElement.closest(labScope)) && inScope(node.parentElement) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
+      }
+    });
+    const texts=[];
+    while(walk.nextNode())texts.push(walk.currentNode);
+    for(const n of texts)tokensIn(n,seen,firstMode);
+  }
+  function watch() {
+    observer?.observe(document.body,{subtree:true,childList:true,characterData:true});
+  }
+  function work(action) {
+    if(!prepare())return;
+    if(observer) collect(observer.takeRecords());
+    observer?.disconnect();
+    try{action();}finally{watch();}
+  }
+  function collect(records) {
+    for (const r of records) {
+      const el=r.target.nodeType===Node.ELEMENT_NODE?r.target:r.target.parentElement;
+      if (!el || el.namespaceURI==='http://www.w3.org/2000/svg' || el.closest(skip)) continue;
+      if (r.type==='characterData') {if(inScope(el))pending.add(r.target);continue;}
+      if(!el.closest(scope) && ![...r.addedNodes].some(n=>n.nodeType===1 && n.matches(scope)))continue;
+      for (const n of r.addedNodes) {
+        if (n.nodeType===1) {
+          if(n.namespaceURI!=='http://www.w3.org/2000/svg' && !n.matches(skip) && !n.matches('[data-view], [data-field], [data-rotor]'))pending.add(n);
+        } else if (n.nodeType===3 && inScope(el)) pending.add(n);
+      }
+    }
+  }
+  function flush() {
+    timer=undefined;
+    work(()=>{
+      const todo=[...pending];pending.clear();
+      for (const n of todo) scan(n);
+    });
+  }
+  function observe(records) {
+    collect(records);
+    if (!pending.size)return;
+    if(liveTranslations && [...pending].some(n=>(n.parentElement||n).closest?.('#lab'))){
+      if(timer!==undefined)clearTimeout(timer);
+      flush();
+    } else if(timer===undefined)timer=setTimeout(flush,65);
+  }
+  function runScene(index) {
+    if(Number.isInteger(index))activeScene=index;
+    work(()=>{
+      const seen=new Set();
+      for(const id of proseIds) {
+        const root=document.getElementById(id);if(!root)continue;
+        // Replace only our own wrappers so repeated visits use the current
+        // vocabulary preference and the same first-use position.
+        for(const w of root.querySelectorAll('.tt-word')) {
+          const src=originals.get(w);if(src)w.replaceWith(document.createTextNode(src.raw));
+        }
+        root.normalize();scan(root,seen,true);
+      }
+      document.querySelectorAll(scope).forEach(n=>scan(n));
+      pending.clear();
+    });
+  }
+  function refresh() {
+    work(()=>{
+      liveTranslations=[...byId.keys()].some(prefersChinese);
+      for(const w of document.querySelectorAll('.tt-word'))if(originals.has(w))labels(w);
+      document.querySelectorAll(scope).forEach(n=>scan(n));
+    });
+  }
+  function init() {
+    if(!document.body)return;
+    if(!initialised) {
+      initialised=true;
+      const style=document.createElement('style');
+      style.textContent='.tt-word{color:inherit;font:inherit;letter-spacing:inherit}.tt-word:not(.tt-passive){display:inline;background:none;appearance:none;border:0;border-radius:2px;margin:0;padding:0;line-height:inherit;text-align:inherit;text-decoration:underline dotted #649784;text-underline-offset:.17em;cursor:pointer}.tt-word:not(.tt-passive):hover,.tt-word:not(.tt-passive):focus-visible{color:#08675d;background:#e2efe6}.tt-passive{display:inline}';
+      document.head.append(style);
+      document.addEventListener('click',event=>{
+        const w=event.target.closest?.('button.tt-word');
+        if(w && window.TermDesk?.openTerm){event.preventDefault();event.stopPropagation();window.TermDesk.openTerm(w.dataset.ttId);}
+      },true);
+      document.addEventListener('em-terms-changed',refresh);
+      observer=new MutationObserver(observe);
+    }
+    runScene(activeScene);
+  }
+  window.TermText={init,scene:runScene,refresh};
+})();
+
+</script>
+<script>
+(() => {
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const escape = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+  const ids = units.map(u => u.id);
+  const questions = window.EXERCISES;
+  const storageKey = 'junior-electromagnetism-course-v1';
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(storageKey) || '{}') || {}; } catch {}
+  const state = {scene:ids.includes(saved.scene)?saved.scene:'wire',answers:saved.answers||{},cursor:saved.cursor||{},notes:saved.notes||{},summary:false};
+  let dispose = null;
+  let current = units[0];
+  let workedOpen = false;
+  const wordSets = {
+    wire:['current','magnetic-field','force','conventional-current','into-page','out-page','left-hand-rule'],
+    coil:['coil','turning-effect','axis','clockwise','anticlockwise','current'],
+    switch:['split-ring','brushes','half-turn','turning-effect','inertia'],
+    induce:['induced-emf','open-circuit','closed-circuit','induced-current','right-hand-rule'],
+    magnet:['magnetic-flux','induced-current','galvanometer','stationary','withdraw'],
+    direction:['lenz-law','near-face','oppose','right-hand-grip','anticlockwise','clockwise'],
+    rotate:['ac-generator','slip-rings','brushes','induced-emf','terminal','polarity'],
+    graph:['period','frequency','peak','trough','rotation-speed','oscilloscope'],
+    exam:['explain','describe','state','sketch','predict','compare']
+  };
+  const words = new Map(window.EMVOCAB.map(w=>[w.id,w]));
+  let canSave = true;
+  const quiz = document.createElement('section'); quiz.id = 'quiz'; quiz.className = 'quizbox';
+  const store = () => {try {localStorage.setItem(storageKey,JSON.stringify(state));canSave=true;} catch {canSave=false;}};
+  const jump = id => '<button class="plain" data-jump="'+id+'">回看'+escape(units.find(u=>u.id===id).short)+'</button>';
+  function answered(id,i) {return state.answers[id]?.[i];}
+  function passed(id) {return questions[id].every((q,i)=>answered(id,i)?.solved);}
+  function wordTable(id){
+    const slot=byId('wordslab');slot.hidden=id!=='coil';
+    if(slot.hidden){slot.replaceChildren();return;}
+    const introWords=['current','conventional-current','magnetic-field','coil','turning-effect','axis'];
+    slot.dataset.noTerms='';
+    slot.innerHTML='<h2>刚才图里的词，英文怎么说？</h2><p>点一个词读例解。希望它在后文显示中文，也可以在词卡里单独设置。</p><table><thead><tr><th scope="col">English</th><th scope="col">中文</th></tr></thead><tbody>'+
+      introWords.map(key=>words.get(key)).filter(Boolean).map(w=>'<tr><td><button class="wordrow" data-word-card="'+escape(w.id)+'">'+escape(w.en)+'</button></td><td>'+escape(w.zh)+'</td></tr>').join('')+
+      '</tbody></table><button class="plain" data-word-index>查看课程词表</button>';
+  }
+  function writingUnit(){
+    const slot=byId('writing'), w=window.EMWRITING.find(x=>x.scene===current.id);
+    slot.hidden=!w;
+    if(!w){slot.replaceChildren();return;}
+    const draft=state.notes['draft-'+w.id]||'', marks=state.notes['marks-'+w.id]||[];
+    slot.innerHTML='<h2>'+escape(w.title)+'</h2><p class="writeprompt" lang="en" data-exam-english>'+escape(w.prompt)+'</p><button class="wordrow" data-write-vocab>查这道题的词</button>'+
+      '<details><summary>需要起步提示</summary><p>'+escape(w.supportChinese)+'</p><p lang="en" data-exam-english>'+escape(w.frame)+'</p></details>'+
+      '<label class="draftlabel" for="englishdraft">用你自己的英语回答</label><textarea id="englishdraft" lang="en" spellcheck="true" placeholder="Write your answer here…" data-task="'+escape(w.id)+'">'+escape(draft)+'</textarea>'+
+      '<div class="writingfoot"><button class="plain" data-answer-model aria-expanded="false">对照例答和给分点</button><span id="draftstatus" class="draftstatus">'+(canSave?(draft?'已恢复上次的草稿':'草稿保存在当前浏览器'):'本次打开期间保留草稿')+'</span></div>'+
+      '<div id="englishmodel" class="model" hidden><h3>一种答法</h3><p lang="en" data-exam-english>'+escape(w.model)+'</p><h3>我的答案写到了哪些意思？</h3><p>意思相同就可以勾选，用词可以和例答不同。</p><div class="selfmarks">'+
+      w.points.map((p,i)=>'<label><input type="checkbox" data-mark="'+i+'" data-task="'+escape(w.id)+'" '+(marks.includes(i)?'checked':'')+'><span><span lang="en" data-exam-english>'+escape(p.en)+'</span><br><small>'+escape(p.zh)+'</small></span></label>').join('')+'</div></div>';
+  }
+  function showMenu() {
+    byId('menu').innerHTML = chapters.map((c,k)=>'<div class="navgroup"><h2><span class="gmark"></span>'+c.name+'</h2>'+
+      units.filter(u=>u.part===k).map(u=>'<button class="navitem" data-scene="'+u.id+'" '+(current.id===u.id?'aria-current="step"':'')+'><i>'+String(ids.indexOf(u.id)+1).padStart(2,'0')+'</i>'+u.short+'<span class="done">'+(passed(u.id)?'✓':'')+'</span></button>').join('')+'</div>').join('');
+    const total=Object.values(questions).reduce((n,a)=>n+a.length,0);
+    const count=units.reduce((n,u)=>n+questions[u.id].filter((q,i)=>answered(u.id,i)?.solved).length,0);
+    byId('progress').textContent='已答对 '+count+' / '+total+' 题';byId('progressbar').style.width=(100*count/total)+'%';
+  }
+  function switchScene(id,focus=true) {
+    if(!ids.includes(id)) return;
+    if(dispose){dispose();dispose=null;}
+    current=units.find(u=>u.id===id);state.scene=id;state.summary=false;workedOpen=false;store();
+    const idx=ids.indexOf(id), exam=id==='exam';
+    byId('unitmeta').textContent=chapters[current.part].name+'  /  '+current.en;
+    byId('unitno').textContent='第 '+(idx+1)+' / '+units.length+' 节';
+    byId('firstnote').hidden=idx!==0;
+    byId('title').textContent=current.title;byId('lead').textContent=current.lead;
+    byId('tryline').replaceChildren();byId('lab').replaceChildren();byId('teaching').open=false;
+    byId('tryline').style.display=exam?'none':'';byId('teaching').hidden=exam;
+    if(!exam){
+      byId('tryline').innerHTML='<b>动手试</b><span>'+escape(current.task)+'</span>';
+      byId('summ').textContent='跟着想一遍 · '+current.example;
+      byId('guide').textContent=current.guide;byId('demo').innerHTML='<b>看一个例子　</b>'+escape(current.demo);
+      if(id==='rotate'||id==='switch')byId('demo').insertAdjacentHTML('beforeend','<br><button class="plain compare-button" data-show="rings">把两种环并排看</button>');
+      dispose = window.Labs[current.module](byId('lab'),id);
+    }
+    byId(exam?'examslot':'practiceslot').appendChild(quiz);quiz.className='quizbox'+(exam?' solo':'');
+    renderQuiz();showMenu();wordTable(id);writingUnit();
+    byId('lessonfoot').innerHTML=(idx?'<button class="prevnext" data-jump="'+ids[idx-1]+'">← 上一节</button>':'<span></span>')+
+      (idx<units.length-1?'<button class="prevnext nextunit" data-jump="'+ids[idx+1]+'">下一节 · '+escape(units[idx+1].short)+' →</button>':'<button class="prevnext" data-show="lookup">打开考前速查</button>');
+    byId('side').classList.remove('open');byId('navtoggle').setAttribute('aria-expanded','false');
+    window.TermDesk.setLesson(idx,wordSets[id].filter(key=>words.has(key)));
+    window.TermText.scene(idx);
+    if(focus){window.scrollTo(0,0);byId('title').focus({preventScroll:true});}
+  }
+  function periodDiagram() {
+    const x=t=>51+442*t/.065, y=v=>74-39*v;
+    let points='', grid='';
+    for(let i=0;i<=180;i++){const t=.065*i/180;points+=x(t).toFixed(2)+','+y(Math.sin(2*Math.PI*t/.04)).toFixed(2)+' ';}
+    for(const t of [.01,.03,.05]){const xx=x(t);grid+='<path d="M'+xx+' 27V126" stroke="#bdd2c9" stroke-dasharray="4 4"/><text x="'+xx+'" y="143" text-anchor="middle">'+t.toFixed(3)+'</text>';}
+    return '<svg class="qpic" role="img" aria-label="电动势随时间的波形，相邻正峰在 0.010 和 0.050 秒" viewBox="0 0 550 154"><g fill="#516c67" font-size="13" font-family="sans-serif">'+grid+'<path d="M51 19v107m0-52h465" fill="none" stroke="#738c82"/><text x="12" y="24">电动势</text><text x="12" y="79">0</text><text x="468" y="145">时间 / s</text><polyline points="'+points+'" fill="none" stroke="#11796e" stroke-width="3"/></g></svg>';
+  }
+  function renderQuiz(){
+    const id=current.id, exam=id==='exam', list=questions[id];
+    if(exam && state.summary){renderResult();return;}
+    const cursor=Math.max(0,Math.min(list.length-1,Number(state.cursor[id])||0)), q=list[cursor], a=answered(id,cursor), choice=a?.last;
+    const isRight=choice===q.answer, showFeedback=Number.isInteger(choice);
+    const tag=exam?'综合练习':'试一题';
+    const examText=s=>/[A-Za-z]/.test(s)&&!/[\u3400-\u9fff]/.test(s)?' data-exam-english lang="en"':'';
+    let markup='<div class="qtop"><h2>'+tag+'</h2><span class="qcount">'+(cursor+1)+' / '+list.length+'</span></div><p class="qtext"'+examText(q.q)+'>'+escape(q.q)+'</p>';
+    if(examText(q.q))markup+='<button class="wordrow qvocab" data-question-vocab>查这道题的词</button>';
+    if(exam&&cursor===0)markup+=periodDiagram();
+    if(exam&&cursor===2)markup+='<details class="examwrite"><summary>先自己写两句话</summary><textarea id="scratchanswer" aria-label="我的英文答案">'+escape(state.notes.motorAnswer||'')+'</textarea></details>';
+    markup+='<div class="anslist">'+q.options.map((o,k)=>'<button class="ans" data-opt="'+k+'"'+(k===choice?' data-result="'+(isRight?'yes':'no')+'"':'')+'><b>'+['A','B','C'][k]+'</b><span'+examText(o)+'>'+escape(o)+'</span></button>').join('')+'</div>';
+    if(showFeedback)markup+='<div class="opinion'+(isRight?'':' retry')+'" role="status">'+escape(q.feedback[choice])+(isRight?'':' 可以换一个答案再试。')+'</div>';
+    markup+='<div class="qtools"><button class="plain" data-qaction="worked" aria-expanded="'+workedOpen+'">'+(workedOpen?'收起推理':'看完整推理')+'</button><div class="qnav">'+(cursor?'<button class="plain" data-qaction="back">上一题</button>':'')+
+      (cursor<list.length-1?'<button class="action" data-qaction="forward">下一题 →</button>':(exam?'<button class="action" data-qaction="result">看练习记录</button>':''))+'</div></div>';
+    if(workedOpen)markup+='<p class="qwork">'+escape(q.worked)+'</p>';
+    quiz.innerHTML=markup;
+  }
+  function renderResult(){
+    const links=['graph','direction','switch','rotate'], names=['从两个正峰读频率','同时反转磁极和运动','解释换向器','从转动读电压'];
+    const qs=questions.exam;
+    const solved=qs.filter((q,i)=>answered('exam',i)?.solved).length;
+    const first=qs.filter((q,i)=>answered('exam',i)?.first===q.answer).length;
+    quiz.innerHTML='<div class="review"><h2>你的综合练习记录</h2><p>首次答对 <b>'+first+' / 4</b>，练习中已答对 <b>'+solved+' / 4</b>。</p><table><thead><tr><th>考点</th><th>首次作答</th><th>再练习</th></tr></thead><tbody>'+qs.map((q,i)=>{
+      const a=answered('exam',i);return '<tr><td>'+names[i]+'</td><td>'+(a?(a.first===q.answer?'正确':(a.solved?'订正后答对':'待订正')):'未作答')+'</td><td>'+jump(links[i])+'</td></tr>';
+    }).join('')+'</tbody></table><div class="dialog-actions"><button class="plain" data-qaction="return">返回题目</button><button class="plain" data-show="lookup">查看速查</button></div></div>';
+  }
+  const lookups=[
+    ['看到机器，先看谁输入能量','电动机由电源输入电能，线圈在磁场里受力转动。交流发电机由手柄或涡轮输入机械能，线圈两端产生交变电动势；外接闭合电路时才有输出电流。'],
+    ['弗莱明左手定则 · Fleming’s left-hand rule','判断通电导线受力。左手食指指磁场，中指指常规电流，拇指给出受力方向。题里给磁极时，先画磁极之间 N → S 的场。'],
+    ['弗莱明右手定则 · Fleming’s right-hand rule','判断运动导线的感应方向。右手拇指指实际运动方向，食指指磁场，伸直的中指给出导线内常规感应电流方向（回路闭合时）。例如磁场向右、导线向上移动，导线内常规电流指入纸面。'],
+    ['右手握线圈 · right-hand grip rule','把弯曲四指对准线圈的常规电流，拇指指向线圈的 N 极。面对 N 极看，电流逆时针；面对 S 极看，电流顺时针。先固定眼睛站在哪边。'],
+    ['分裂环、滑环、电刷','split-ring commutator 是分开的两个半环，在简单直流电动机里每半圈交换线圈与电刷的连接。slip rings 是两个互相绝缘的完整环，各跟随交流发电机的一个线圈端。brush 是固定的导电接触件，两台机器都可以有。'],
+    ['磁通与变化快慢','磁通看磁场有多少穿过整个线圈。感应电动势的大小与穿过线圈的磁通变化有多快有关。在本课发电机的 0°，磁通最大，变化率恰好为零，因此电动势也是零。'],
+    ['增强转动或增大输出','直流电动机的转动效果可通过增加线圈匝数、增大电流或增强磁场来加强。交流发电机里，增加匝数或增强磁场会抬高峰值；只把转速提高，同时会缩短周期并抬高峰值。'],
+    ['英文怎么说','电动势 e.m.f.，单位 V。周期 period，单位 s。频率 frequency，单位 Hz。直流 d.c. 的电流方向保持不变；交流 a.c. 的电流方向交替变化。']
+  ];
+  const modal=byId('referenceDialog');
+  let half=false;
+  function ringPair(){
+    const xy=(x,y,txt)=>'<text x="'+x+'" y="'+y+'" font-size="15" text-anchor="middle" fill="#243e48">'+txt+'</text>';
+    const diagram=(art,alt)=>'<svg viewBox="0 0 260 120" role="img" aria-label="'+alt+'">'+art+'</svg>';
+    const colourA='#a54830',colourB='#385b86';
+    function halfDrawing(){
+      let s='<path d="M50 60h34m92 0h34" stroke="#667b77" stroke-width="4"/><rect x="72" y="53" width="22" height="14" fill="#7c898a"/><rect x="166" y="53" width="22" height="14" fill="#7c898a"/>'+xy(47,46,'＋')+xy(211,46,'−');
+      s+='<g transform="rotate('+(half?180:0)+' 130 60)"><path d="M127 25 A35 35 0 0 0 127 95" fill="none" stroke="'+colourA+'" stroke-width="9"/><path d="M133 25 A35 35 0 0 1 133 95" fill="none" stroke="'+colourB+'" stroke-width="9"/></g>';
+      return diagram(s+xy(109,65,half?'B':'A')+xy(152,65,half?'A':'B'),'一个分成两半的环，左右电刷固定');
+    }
+    function wholeDrawing(){
+      let s='';
+      for(const [x,shift,c,name,terminal] of [[73,-1,colourA,'A','X'],[185,1,colourB,'B','Y']]){
+        s+='<circle cx="'+x+'" cy="48" r="25" stroke="'+c+'" stroke-width="6" fill="none"/><circle cx="'+(x+shift*(half?-25:25))+'" cy="48" r="6" fill="'+c+'" stroke="#fffefa" stroke-width="2"/><rect x="'+(x-6)+'" y="76" width="12" height="10" fill="#798988"/><path d="M'+x+' 86v9" stroke="#617772" stroke-width="2"/>'+xy(x,53,name)+xy(x,113,terminal);
+      }
+      return diagram(s,'两个完整环沿轴前后排列，此处拆开展示。电刷 X 和 Y 各接一个环');
+    }
+    byId('ringcompare').innerHTML='<div class="ringcards"><div><h3>直流电动机 · 一个环分两半</h3>'+halfDrawing()+'<p>固定正电刷现在接 <b>'+(half?'B':'A')+'</b> 半环。</p></div><div><h3>交流发电机 · 两个完整环</h3>'+wholeDrawing()+'<p>端子 X 接 <b>A</b>，Y 接 <b>B</b>。</p></div></div><button class="action" data-turnring="1">'+(half?'回到起点':'两台都转半圈')+'</button><p class="ringhint">'+(half?'电动机交换了接触的半环。发电机上，标记随环移动，两只电刷仍各接原来的环。':'左右都盯住 A。发电机的两个完整环沿轴前后装在不同位置，图中把它们拆开画。')+'</p>';
+  }
+  function showDialog(type){
+    const refs=type==='source',rings=type==='rings';byId('dialogtitle').textContent=refs?'参考的课堂与视频':rings?'转过半圈，电刷接到了谁？':'考前速查';
+    byId('dialogbody').innerHTML=refs?
+      '<p>想听另一种讲法时，可以从标出的片段看起。动画和练习可离线使用，外部视频需要联网。</p>'+references.map(r=>'<div class="sourceitem"><a href="'+escape(r[2])+'" target="_blank" rel="noreferrer">'+escape(r[0])+' ↗</a><p>'+escape(r[1])+'</p></div>').join(''):
+      rings?'<div id="ringcompare"></div>':'<div class="dialog-actions"><button class="plain" data-show="rings">看分裂环与滑环对照图</button></div>'+lookups.map(([title,text])=>'<div class="lookitem"><h3>'+escape(title)+'</h3><p>'+escape(text)+'</p></div>').join('');
+    if(rings){half=false;ringPair();}
+    if(!modal.open)modal.showModal();modal.scrollTop=0;
+  }
+  byId('navtoggle').onclick=()=>{const open=byId('side').classList.toggle('open');byId('navtoggle').setAttribute('aria-expanded',String(open));};
+  byId('lookup').onclick=()=>showDialog('lookup');byId('source').onclick=()=>showDialog('source');byId('closeDialog').onclick=()=>modal.close();
+  modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();}});
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    const key=b.dataset;
+    if(key.wordCard){window.TermDesk.openTerm(key.wordCard);return;}
+    if(b.hasAttribute('data-word-index')){window.TermDesk.openIndex();return;}
+    if(b.hasAttribute('data-question-vocab')){window.TermDesk.open(questions[current.id][Number(state.cursor[current.id])||0].q);return;}
+    if(b.hasAttribute('data-write-vocab')){window.TermDesk.open(window.EMWRITING.find(w=>w.scene===current.id).prompt);return;}
+    if(b.hasAttribute('data-answer-model')){
+      const model=byId('englishmodel');model.hidden=!model.hidden;
+      b.setAttribute('aria-expanded',String(!model.hidden));b.textContent=model.hidden?'对照例答和给分点':'收起例答和给分点';return;
+    }
+    if(key.turnring){half=!half;ringPair();byId('ringcompare').querySelector('button').focus();return;}
+    if(key.scene||key.jump){switchScene(key.scene||key.jump);return;}
+    if(key.show){showDialog(key.show);return;}
+    const id=current.id, list=questions[id], cursor=Number(state.cursor[id])||0, q=list[cursor];
+    if(key.opt!==undefined){
+      const k=Number(key.opt), entries=state.answers[id]||(state.answers[id]={}), a=entries[cursor]||{first:k};
+      a.last=k;a.solved=Boolean(a.solved)||k===q.answer;entries[cursor]=a;store();renderQuiz();showMenu();return;
+    }
+    if(!key.qaction)return;
+    switch(key.qaction){
+      case 'worked':workedOpen=!workedOpen;break;
+      case 'back':case 'forward':state.cursor[id]=Math.max(0,Math.min(list.length-1,cursor+(key.qaction==='back'?-1:1)));workedOpen=false;break;
+      case 'result':state.summary=true;break;
+      case 'return':state.summary=false;state.cursor.exam=0;workedOpen=false;break;
+    }
+    store();renderQuiz();
+  });
+  quiz.addEventListener('input',e=>{if(e.target.id==='scratchanswer'){state.notes.motorAnswer=e.target.value;store();}});
+  byId('writing').addEventListener('input',e=>{
+    const input=e.target;
+    if(input.id==='englishdraft'){
+      state.notes['draft-'+input.dataset.task]=input.value;store();
+      byId('draftstatus').textContent=canSave?'草稿已保存在当前浏览器':'本次打开期间保留草稿';
+    }else if(input.hasAttribute('data-mark')){
+      const key='marks-'+input.dataset.task,checked=new Set(state.notes[key]||[]),i=Number(input.dataset.mark);
+      if(input.checked)checked.add(i);else checked.delete(i);
+      state.notes[key]=[...checked];store();
+    }
+  });
+  byId('dictDock').dataset.noTerms='';
+  window.TermDesk.init({onPreference:()=>window.TermText.refresh()});
+  window.TermText.init();
+  switchScene(state.scene,false);
+})();
+
+</script>
+</body></html>
