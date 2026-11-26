@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#163d3a">
+  <title>电与磁 · 动画讲解</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#f5f6ef;color:#18373d;font:16px/1.6 "Segoe UI","Microsoft YaHei","PingFang SC",sans-serif}header{background:#163d3a;border-bottom:3px solid #afd5b9;color:#fffefa}header div{max-width:1080px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:10px}header strong{font-size:18px}header a{color:white;text-decoration:none;border:1px solid #83a999;border-radius:6px;padding:4px 12px;font-size:14px}main{max-width:1080px;margin:20px auto;padding:0 22px 30px}.paper{background:#fffefa;border:1px solid #d0dbce;border-radius:14px;padding:clamp(14px,2vw,26px)}.intro{color:#48665c;margin:0;font-size:12px;font-weight:700;letter-spacing:.035em}h1{font-size:clamp(23px,3vw,34px);line-height:1.35;letter-spacing:-.015em;margin:2px 0 10px}video{display:block;background:#173537;width:100%;height:auto;aspect-ratio:16/9;border-radius:9px}h2{font-size:17px;margin:18px 0 8px}.chapters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.chapters button{color:#24443e;border:1px solid #c5d1c3;border-radius:8px;padding:8px 10px;background:#fffefa;text-align:left;font:inherit;line-height:1.45;cursor:pointer}.chapters button[aria-pressed=true]{background:#dceee0;border-color:#78a789}.chapters span{display:block;font-size:13px;color:#526961}.chapters b{font-size:15px}a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid #ab812c;outline-offset:2px}#mediaIssue{margin:8px 0;color:#704623}#mediaIssue a{color:#306655}.lessonLink{display:inline-block;margin-top:14px;color:#185f50;font-weight:700}.help{font-size:13px;color:#4b655c;margin:7px 0 0}
+    @media(max-width:630px){header div{padding:10px 12px}main{margin:12px auto;padding:0 10px 20px}.paper{padding:12px}.chapters{grid-template-columns:1fr}.chapters button{display:flex;align-items:center;justify-content:space-between;gap:8px}.chapters span{white-space:nowrap}}
+  </style>
+</head>
+<body>
+<header><div><strong>电与磁实验室</strong><a href="./">返回互动实验</a></div></header>
+<main><section class="paper"><p class="intro">IGCSE PHYSICS · 普通话讲解 · 中文字幕</p>
+  <h1 id="movieTitle">DC motor · 直流电动机</h1>
+  <video id="film" controls playsinline preload="metadata" src="motor.mp4" aria-label="直流电动机动画讲解">浏览器不支持内嵌播放。<a href="motor.mp4">打开视频</a></video>
+  <p id="mediaIssue" hidden>暂时无法内嵌播放。<a id="directClip" href="motor.mp4">直接打开这一章的视频</a></p>
+  <h2>选择章节</h2>
+  <div class="chapters" aria-label="视频章节">
+    <button type="button" data-clip="0" aria-pressed="true"><b>DC motor · 直流电动机</b><span>00:00 开始</span></button>
+    <button type="button" data-clip="1" aria-pressed="false"><b>Lenz’s law · 楞次定律</b><span>03:47 开始</span></button>
+    <button type="button" data-clip="2" aria-pressed="false"><b>AC generator · 交流发电机</b><span>08:48 开始</span></button>
+  </div>
+  <p class="help">全课约 13 分钟。每章单独加载，章节播放完会接着进入下一章。</p>
+  <a class="lessonLink" href="./">打开互动实验</a>
+</section></main>
+<script>
+  const chapters=[
+    {url:'motor.mp4',name:'DC motor · 直流电动机'},
+    {url:'lenz.mp4',name:'Lenz’s law · 楞次定律'},
+    {url:'generator.mp4',name:'AC generator · 交流发电机'}
+  ];
+  const player=document.getElementById('film');
+  const buttons=[...document.querySelectorAll('[data-clip]')];
+  const mediaIssue=document.getElementById('mediaIssue');
+  let current=0;
+  function playChapter(index){
+    const chapter=chapters[index];if(!chapter)return;
+    const changed=index!==current;current=index;
+    if(changed){mediaIssue.hidden=true;player.src=chapter.url;player.load();}
+    else player.currentTime=0;
+    document.getElementById('movieTitle').textContent=chapter.name;
+    document.getElementById('directClip').href=chapter.url;
+    player.setAttribute('aria-label',chapter.name+' 动画讲解');
+    buttons.forEach((button,j)=>button.setAttribute('aria-pressed',String(j===index)));
+    player.play().catch(()=>{if(player.error)mediaIssue.hidden=false;});
+  }
+  buttons.forEach((button,i)=>button.addEventListener('click',()=>playChapter(i)));
+  player.addEventListener('ended',()=>{if(current<chapters.length-1)playChapter(current+1);});
+  player.addEventListener('error',()=>{mediaIssue.hidden=false;});
+</script>
+</body></html>
